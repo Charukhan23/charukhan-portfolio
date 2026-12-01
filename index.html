@@ -33,12 +33,18 @@ h3{color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .tag{display:inline-block;background:#2B1E4E;color:#D8CEFF;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:12px;border:1px solid #6D4FB0}
 .dot{width:8px;height:8px;background:#C4B5FD;border-radius:50%;display:inline-block;margin-right:8px}
-.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.main-card{background:#3D2A6B;border:1px solid #5A4290;border-radius:18px;padding:20px}.main-card h4{font-size:19px;margin:8px 0;color:#fff}.main-card p{color:#EDE9FE;font-size:14px;line-height:1.6}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.mini-card{background:#3D2A6B;border:1px solid #5A4290;border-radius:16px;padding:15px;text-align:center}.mini-card h4{font-size:14px;margin:8px 0 5px;color:#fff}.mini-card p{color:#D8CEFF;font-size:12.5px}.mini-emoji{font-size:32px}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.main-card{background:#3D2A6B;border:1px solid #5A4290;border-radius:18px;padding:20px;cursor:pointer;transition:.2s}.main-card:hover{transform:translateY(-4px);border-color:#A78BFA;box-shadow:0 10px 25px rgba(0,0,0,.35)}.main-card h4{font-size:19px;margin:8px 0;color:#fff}.main-card p{color:#EDE9FE;font-size:14px;line-height:1.6}.click-hint{font-size:12px;color:#C4B5FD;margin-top:12px;font-weight:700}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.mini-card{background:#3D2A6B;border:1px solid #5A4290;border-radius:16px;padding:15px;text-align:center;cursor:pointer;transition:.2s}.mini-card:hover{transform:translateY(-3px);border-color:#A78BFA}.mini-card h4{font-size:14px;margin:8px 0 5px;color:#fff}.mini-card p{color:#D8CEFF;font-size:12.5px}.mini-emoji{font-size:32px}
 .proj-emoji{font-size:38px}
+#projModal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+#projModal.open{display:flex}
+.modal-box{background:#3D2A6B;border:2px solid #A78BFA;border-radius:20px;max-width:560px;width:100%;padding:26px;max-height:85vh;overflow:auto;position:relative;animation:fadeUp .3s ease}
+.modal-close{position:absolute;top:12px;right:16px;background:#fff;color:#2B1E4E;border:0;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;font-size:16px}
+.modal-box h3{font-size:24px;margin:10px 0}.modal-box p{color:#EDE9FE;line-height:1.7;font-size:14.5px;margin:8px 0}.modal-box ul{margin:10px 0 10px 18px;color:#EDE9FE;line-height:1.7;font-size:14px}
 #jarvisBtn{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:2px solid #fff;background:#7C3AED;color:#fff;font-weight:900;cursor:pointer;font-size:11px;box-shadow:0 4px 15px rgba(0,0,0,.4)}
-#jarvisBox{position:fixed;right:20px;bottom:95px;width:320px;max-width:calc(100vw - 40px);background:#3D2A6B;border:2px solid #A78BFA;border-radius:18px;z-index:70;display:none;overflow:hidden}
-#jarvisBox header{background:#241843;color:#fff;padding:14px}#jarvisMsgs{padding:14px;height:240px;overflow:auto;font-size:13.5px;color:#fff}.msg{background:#2B1E4E;padding:10px;border-radius:12px;margin-bottom:10px}
+#jarvisBox{position:fixed;right:20px;bottom:95px;width:340px;max-width:calc(100vw - 40px);background:#3D2A6B;border:2px solid #A78BFA;border-radius:18px;z-index:70;display:none;overflow:hidden}
+#jarvisBox header{background:#241843;color:#fff;padding:14px}#jarvisMsgs{padding:14px;height:280px;overflow:auto;font-size:13.5px;color:#fff}.msg{background:#2B1E4E;padding:10px;border-radius:12px;margin-bottom:10px;line-height:1.6}
+.jarvis-suggest{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px}.jarvis-suggest button{background:#2B1E4E;color:#D8CEFF;border:1px solid #6D4FB0;border-radius:999px;padding:5px 10px;font-size:11px;cursor:pointer}
 #jarvisInput{display:flex;border-top:1px solid #5A4290}#jarvisInput input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:12px}#jarvisInput button{background:#fff;color:#2B1E4E;border:0;padding:0 14px;font-weight:800;cursor:pointer}
 .viva{background:#3D2A6B;border:1px solid #A78BFA;border-radius:20px;padding:28px;text-align:center;margin-top:24px;color:#fff}
 .viva h3{font-size:28px;color:#fff}.viva p{color:#EDE9FE;line-height:1.7;margin-top:10px}
@@ -133,27 +139,28 @@ footer{text-align:center;color:#A78BFA;padding:25px 0 20px;font-size:13px}
 
 <div id="page-projects" class="page">
 <h2>My Projects 🚀</h2>
+<p style="color:#D8CEFF;margin-bottom:16px">👆 Click any project to see full details and GitHub link</p>
 <h3 style="margin:20px 0 12px">Main Projects</h3>
 <div class="main-grid">
-<div class="main-card"><div class="proj-emoji">🚗⚡</div><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling. Embedded C, Python, IoT. Paper presented at RATSTEm-2026.</p><span class="tag">FINAL YEAR | EMBEDDED C | PYTHON</span></div>
-<div class="main-card"><div class="proj-emoji">🌾🌱</div><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers. NDVI and Machine Learning.</p><span class="tag">PYTHON | STREAMLIT | AI / ML</span></div>
-<div class="main-card"><div class="proj-emoji">🌿🛰️</div><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data. Monitoring crop health, soil condition, and pest risk.</p><span class="tag">SIH | AI / ML | PYTHON</span></div>
-<div class="main-card"><div class="proj-emoji">📄✅</div><h4>Resume Screening System</h4><p>Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">PYTHON | AI / ML</span></div>
-<div class="main-card"><div class="proj-emoji">🌦️🌤️</div><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">PYTHON | JAVASCRIPT</span></div>
-<div class="main-card"><div class="proj-emoji">📚📖</div><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete database management with MySQL.</p><span class="tag">PYTHON | MYSQL | JAVA</span></div>
-<div class="main-card"><div class="proj-emoji">🚕💨</div><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">PYTHON | MYSQL</span></div>
-<div class="main-card"><div class="proj-emoji">🐞📋</div><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">PYTHON | EDA</span></div>
+<div class="main-card" onclick="openProject('ev')"><div class="proj-emoji">🚗⚡</div><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling.</p><span class="tag">FINAL YEAR | EMBEDDED C | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('agri')"><div class="proj-emoji">🌾🌱</div><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers.</p><span class="tag">PYTHON | STREAMLIT | AI / ML</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('sih')"><div class="proj-emoji">🌿🛰️</div><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data.</p><span class="tag">SIH | AI / ML | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('resume')"><div class="proj-emoji">📄✅</div><h4>Resume Screening System</h4><p>Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">PYTHON | AI / ML</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('sky')"><div class="proj-emoji">🌦️🌤️</div><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">PYTHON | JAVASCRIPT</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('library')"><div class="proj-emoji">📚📖</div><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete database management with MySQL.</p><span class="tag">PYTHON | MYSQL | JAVA</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('cab')"><div class="proj-emoji">🚕💨</div><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">PYTHON | MYSQL</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('log')"><div class="proj-emoji">🐞📋</div><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">PYTHON | EDA</span><div class="click-hint">👆 Click to View Details →</div></div>
 </div>
 <h3 style="margin:28px 0 12px">Mini Projects ✨</h3>
 <div class="mini-grid">
-<div class="mini-card"><div class="mini-emoji">💳</div><h4>Payment Gateway</h4><p>Payment flow demo.</p></div>
-<div class="mini-card"><div class="mini-emoji">🛒</div><h4>Shopping Cart</h4><p>Add to cart and checkout.</p></div>
-<div class="mini-card"><div class="mini-emoji">🏦</div><h4>Bank Account</h4><p>Deposit, withdraw, balance.</p></div>
-<div class="mini-card"><div class="mini-emoji">🏧</div><h4>ATM PIN</h4><p>PIN verification and ATM menu.</p></div>
-<div class="mini-card"><div class="mini-emoji">💡</div><h4>EB Bill Calculator</h4><p>Bill calculation by units.</p></div>
-<div class="mini-card"><div class="mini-emoji">🩸</div><h4>Blood Donation</h4><p>Donor registration and search.</p></div>
-<div class="mini-card"><div class="mini-emoji">🍔</div><h4>Food Order</h4><p>Menu, order, and billing.</p></div>
-<div class="mini-card"><div class="mini-emoji">🎵</div><h4>Spotify Clone</h4><p>Playlist, play / pause.</p></div>
+<div class="mini-card" onclick="openProject('payment')"><div class="mini-emoji">💳</div><h4>Payment Gateway</h4><p>Payment flow demo.</p></div>
+<div class="mini-card" onclick="openProject('cart')"><div class="mini-emoji">🛒</div><h4>Shopping Cart</h4><p>Add to cart and checkout.</p></div>
+<div class="mini-card" onclick="openProject('bank')"><div class="mini-emoji">🏦</div><h4>Bank Account</h4><p>Deposit, withdraw, balance.</p></div>
+<div class="mini-card" onclick="openProject('atm')"><div class="mini-emoji">🏧</div><h4>ATM PIN</h4><p>PIN verification and ATM menu.</p></div>
+<div class="mini-card" onclick="openProject('eb')"><div class="mini-emoji">💡</div><h4>EB Bill Calculator</h4><p>Bill calculation by units.</p></div>
+<div class="mini-card" onclick="openProject('blood')"><div class="mini-emoji">🩸</div><h4>Blood Donation</h4><p>Donor registration and search.</p></div>
+<div class="mini-card" onclick="openProject('food')"><div class="mini-emoji">🍔</div><h4>Food Order</h4><p>Menu, order, and billing.</p></div>
+<div class="mini-card" onclick="openProject('spotify')"><div class="mini-emoji">🎵</div><h4>Spotify Clone</h4><p>Playlist, play / pause.</p></div>
 </div>
 </div>
 
@@ -208,8 +215,21 @@ footer{text-align:center;color:#A78BFA;padding:25px 0 20px;font-size:13px}
 <footer>© 2026 E CHARUKHAN | Chennai | Viva La Vida 💜</footer>
 </div>
 
+<div id="projModal" onclick="if(event.target.id==='projModal')closeProject()">
+<div class="modal-box">
+<button class="modal-close" onclick="closeProject()">✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
 <button id="jarvisBtn" onclick="toggleJarvis()">JARVIS<br>●</button>
-<div id="jarvisBox"><header><b>🤖 J.A.R.V.I.S</b><br><small>Charukhan's Assistant | Online</small></header><div id="jarvisMsgs"><div class="msg">Hello. I am JARVIS. Ask me about skills, projects, internships, sports, or contact.</div></div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
+<div id="jarvisBox"><header><b>🤖 J.A.R.V.I.S</b><br><small>Charukhan's HR Assistant | Ask me why you should hire him</small></header><div id="jarvisMsgs"><div class="msg">Hello, I am JARVIS, Charukhan's Assistant. 👋<br><br>HRs usually ask me:<br>• Why should I hire Charukhan?<br>• What will he do if hired?<br>• What benefit will I get?<br><br>Click a question below or type your own.</div></div><div class="jarvis-suggest">
+<button onclick="quickAsk('Why should I hire Charukhan?')">Why hire him?</button>
+<button onclick="quickAsk('What will he do if hired?')">What will he do?</button>
+<button onclick="quickAsk('What benefit will I get?')">Benefit?</button>
+<button onclick="quickAsk('What is his strength?')">Strength?</button>
+<button onclick="quickAsk('Is he available to join?')">Available?</button>
+</div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
 
 <script>
 function showPage(name){
@@ -219,18 +239,96 @@ function showPage(name){
   let l=document.getElementById('link-'+name); if(l) l.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
+const projects={
+ev:{emoji:"🚗⚡",title:"Smart Charging System for EVs",desc:"Final Year Project. Wireless Power Transfer system for Electric Vehicles. This project solves EV charging problems without wires.",points:["2 Modes: Parking Mode and Travelling Mode","Real-time web dashboard for live charging status","Wireless Power Transfer using coils","Paper presented at RATSTEm-2026 International Conference"],tech:"Embedded C | Python | IoT | Raspberry Pi",github:"https://github.com/Charukhan23"},
+agri:{emoji:"🌾🌱",title:"AI Platform for Smart Agriculture",desc:"Complete AI platform for farmers with 3 modules in one place. Helps farmers increase yield and detect crop problems early.",points:["Crop Yield Prediction using ML and weather data","Leaf Disease Diagnosis - Upload leaf photo, get disease name","E-Marketplace - Farmers can sell directly","NDVI Analysis for crop health"],tech:"Python | Streamlit | AI / ML | EDA",github:"https://github.com/Charukhan23"},
+sih:{emoji:"🌿🛰️",title:"AI Crop Health - SIH",desc:"Smart India Hackathon project. Cloud-based system to monitor crop health using satellite images and field sensors.",points:["Multispectral + Hyperspectral image analysis","Soil condition and moisture monitoring","Pest risk prediction","Cloud analytics dashboard"],tech:"Python | AI / ML | Cloud Analytics",github:"https://github.com/Charukhan23"},
+resume:{emoji:"📄✅",title:"Resume Screening System",desc:"AI system that helps HR teams screen 100s of resumes in minutes instead of hours.",points:["Skill match percentage calculation","Experience eligibility check","Automatic ranking of candidates","Clean summary for HR"],tech:"Python | AI / ML | EDA",github:"https://github.com/Charukhan23"},
+sky:{emoji:"🌦️🌤️",title:"SkyCast Weather App",desc:"Weather app built in Twin Titans team (2 members). Not just temperature - it gives practical decisions for daily life.",points:["Live weather forecast using API","Today: Umbrella needed or not?","Farming / Travel suggestions based on weather","Clean and simple UI"],tech:"Python | JavaScript | API",github:"https://github.com/Charukhan23"},
+library:{emoji:"📚📖",title:"Library Management System",desc:"Complete library system for college / school libraries. Manage books, members, and borrowing in one place.",points:["Add / Delete / Search books","Issue and Return with due date","Member management","Fine calculation"],tech:"Python | MySQL | Java",github:"https://github.com/Charukhan23"},
+cab:{emoji:"🚕💨",title:"Cab Booking System",desc:"Cab booking app like Ola / Uber mini version. Book cab, see fare, track driver.",points:["Book cab by location","Fare calculation by distance","Driver and trip management","Booking history"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
+log:{emoji:"🐞📋",title:"Error Log Analyser",desc:"Developer tool that reads big error log files and tells what is the real problem in simple words.",points:["Reads large log files fast","Finds repeated error patterns","Clean summary report","Saves developer debugging time"],tech:"Python | EDA",github:"https://github.com/Charukhan23"},
+payment:{emoji:"💳",title:"Payment Gateway",desc:"Payment flow demo - Card, UPI, Net Banking options with validation.",points:["Card validation","Payment success / failure flow","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
+cart:{emoji:"🛒",title:"Shopping Cart",desc:"E-commerce cart - Add products, change quantity, checkout with total bill.",points:["Add / Remove items","Quantity update","Total bill calculation"],tech:"Python",github:"https://github.com/Charukhan23"},
+bank:{emoji:"🏦",title:"Bank Account",desc:"Bank account system - Deposit, withdraw, check balance, mini statement.",points:["Deposit / Withdraw","Balance check","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
+atm:{emoji:"🏧",title:"ATM PIN",desc:"ATM simulator - PIN verification, cash withdrawal, balance enquiry.",points:["PIN validation with 3 attempts","Cash withdrawal","Balance enquiry"],tech:"Python",github:"https://github.com/Charukhan23"},
+eb:{emoji:"💡",title:"EB Bill Calculator",desc:"Electricity bill calculator based on units used. Slab-wise calculation.",points:["Slab-wise bill calculation","Monthly usage tracking"],tech:"Python",github:"https://github.com/Charukhan23"},
+blood:{emoji:"🩸",title:"Blood Donation",desc:"Blood donation platform - Donor registration, search donor by blood group and location.",points:["Donor registration","Search by blood group","Emergency request"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
+food:{emoji:"🍔",title:"Food Order",desc:"Food ordering system - Menu, order, billing like Swiggy mini version.",points:["Menu with categories","Order and cart","Bill generation"],tech:"Python",github:"https://github.com/Charukhan23"},
+spotify:{emoji:"🎵",title:"Spotify Clone",desc:"Music player clone - Playlist, play / pause, next / previous songs.",points:["Playlist management","Play / Pause / Next","Song search"],tech:"Python | JavaScript",github:"https://github.com/Charukhan23"}
+};
+function openProject(key){
+  const p=projects[key]; if(!p) return;
+  document.getElementById('modalContent').innerHTML=`
+    <div style="font-size:48px">${p.emoji}</div>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <h4 style="margin-top:16px">✨ What I Built:</h4>
+    <ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <p><b>🛠️ Tech:</b> ${p.tech}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <a class="btn" href="${p.github}" target="_blank">💻 View Code on GitHub</a>
+      <button class="btn btn-outline" onclick="closeProject()">Close</button>
+    </div>`;
+  document.getElementById('projModal').classList.add('open');
+}
+function closeProject(){document.getElementById('projModal').classList.remove('open');}
 function toggleJarvis(){const b=document.getElementById('jarvisBox');b.style.display=b.style.display==='block'?'none':'block';}
+function quickAsk(text){document.getElementById('jarvisText').value=text;askJarvis();}
 function askJarvis(){
-  const inp=document.getElementById('jarvisText');const q=inp.value.toLowerCase().trim();if(!q)return;
+  const inp=document.getElementById('jarvisText');const raw=inp.value.trim();if(!raw)return;
+  const q=raw.toLowerCase();
   const box=document.getElementById('jarvisMsgs');
-  box.innerHTML+=`<div class="msg" style="background:#241843;text-align:right">You: ${inp.value}</div>`;
-  let ans="Charukhan is a B.E ECE graduate and Gen AI Developer from Chennai. Skills: Python, Java, JavaScript, Embedded C, AI / ML, Gen AI, SQL / MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm.";
-  if(q.includes('skill'))ans="Skills: Python, Java, JavaScript, Embedded C, AI / ML, Gen AI, SQL / MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm.";
-  else if(q.includes('project'))ans="Key Projects: EV Smart Charging, AI Agriculture, SIH Crop Health, Resume Screening, SkyCast, Library Management, Cab Booking.";
-  else if(q.includes('intern'))ans="Internships: DNA Engineering (3 Months - Chip Board and Embedded C), Schneider Electric (1 Month), Flipkart (40 Days), Wipro Infrastructure (1 Month), Sungwoo Hitech Hyundai (1 Month).";
-  else if(q.includes('sport')||q.includes('hockey'))ans="Hockey - State Player and Team Captain.";
-  else if(q.includes('contact')||q.includes('hire'))ans="Phone: +91 82207 87480, Email: charukhan230@gmail.com, GitHub: Charukhan23, LinkedIn: charukhan-e-16372b307";
-  else if(q.includes('hi')||q.includes('hello'))ans="Hello. How can I help you? Ask about skills, projects, internships, sports, or contact.";
+  box.innerHTML+=`<div class="msg" style="background:#241843;text-align:right">You: ${raw}</div>`;
+  let ans="";
+  if(q.includes('why') && (q.includes('hire')||q.includes('select')||q.includes('choose')) || q.includes('why should') || q.includes('why hire')){
+    ans="Great question. You should hire Charukhan because he is not just a certificate fresher - he is a builder. ✅<br><br>1. <b>Proven Builder:</b> 15+ Python projects, 8 main projects, Paper Presented at RATSTEm-2026.<br>2. <b>Industry Ready:</b> 5 Internships in 5 different industries - Chip Board, Electrical, Logistics, Quality, Auto. He already knows how real companies work.<br>3. <b>GenAI + Python:</b> Exactly what companies need now - GenAI, AI/ML, EDA, SQL.<br>4. <b>CGPA 8.6:</b> Consistent performer, not a one-time project guy.<br>5. <b>Captain Mindset:</b> Hockey State Player and Captain - He knows teamwork, pressure handling, and leadership.<br><br>In short: Low training cost, fast learning, ready to deliver from Day 1.";
+  }
+  else if(q.includes('what will') && (q.includes('do')||q.includes('work')) || q.includes('if hired') || q.includes('if i hire') || q.includes('what can he do') || q.includes('what he will')){
+    ans="If you hire Charukhan, in the first 3 months he will:<br><br>✅ <b>Month 1:</b> Learn your codebase, tools, and process quickly. Start fixing small bugs and building small features.<br>✅ <b>Month 2:</b> Build GenAI features - Chatbots, Resume Screening, Data Analysis, Automation scripts using Python + GenAI.<br>✅ <b>Month 3:</b> Own a small module independently - From EDA to model to demo.<br><br>He can work on: Python Backend, GenAI Apps, AI/ML Data Projects, EDA Reports, SQL Data Cleaning, Automation.<br><br>He will not just wait for tasks - He will ask, learn, and build.";
+  }
+  else if(q.includes('benefit') || q.includes('advantage') || q.includes('what do i get') || q.includes('what will i get') || q.includes('profit') || q.includes('gain')){
+    ans="Your benefit if you hire Charukhan:<br><br>💰 <b>Cost Effective:</b> Fresher salary, but Internship + Project experience of a 1-year junior.<br>⚡ <b>Fast Learner:</b> He learned 5 industries in internships. Your domain he will learn fast.<br>🛠️ <b>Multi-Skill:</b> One person for Python + GenAI + SQL + EDA + Embedded C. No need to hire 2 people for small tasks.<br>🏑 <b>Team Player:</b> Hockey Captain - He will lift team energy, not create politics.<br>📄 <b>Proof of Work:</b> Paper Presented + GitHub projects - You can verify his work before hiring.<br><br>Risk is low, return is high.";
+  }
+  else if(q.includes('strength')){
+    ans="Charukhan's Top Strengths:<br><br>1. <b>Building Habit:</b> He learns by building, not by watching videos. 15+ projects is proof.<br>2. <b>Adaptability:</b> 5 internships in 5 totally different fields - He adapts anywhere.<br>3. <b>Consistency:</b> CGPA 8.6 + Paper + Sports + Internships - All together. That needs discipline.<br>4. <b>Communication:</b> Presented paper in International Conference. He can present to clients too.<br>5. <b>Pressure Handling:</b> Hockey Captain - Match pressure and deadline pressure are same for him.";
+  }
+  else if(q.includes('weakness') || q.includes('weak')){
+    ans="Honest answer - Every fresher has weakness, Charukhan also has:<br><br>• <b>Less corporate experience:</b> He has internships, but not yet full-time corporate experience. That is why he wants to join and learn.<br>• <b>He is a perfectionist:</b> Sometimes he spends extra time to make a project perfect. He is learning to balance speed + quality.<br><br>But he turns weakness into work - That is why he did 5 internships instead of sitting at home.";
+  }
+  else if(q.includes('available') || q.includes('join') || q.includes('when can') || q.includes('immediate') || q.includes('notice')){
+    ans="Yes, Charukhan is <b>Available Immediately</b> and <b>Open to Work</b> in Chennai. ✅<br><br>He is looking for: GenAI / Python / Software Developer (Fresher) roles.<br>Location: Chennai, Tamil Nadu. Open to Hybrid / On-site in Chennai.<br><br>Contact: 📞 +91 82207 87480 | 📧 charukhan230@gmail.com<br>Want me to show his Contact page? Click Contact on top menu.";
+  }
+  else if(q.includes('salary') || q.includes('package') || q.includes('ctc') || q.includes('expect')){
+    ans="Charukhan is a fresher, so his focus is <b>Learning + Growth</b>, not just salary. 💼<br><br>He is open to discuss salary as per your company fresher standards. For him, a good team, real GenAI work, and growth opportunity matter more than a high starting package.<br><br>Best way: Call him directly and discuss - 📞 +91 82207 87480";
+  }
+  else if(q.includes('fresher') || q.includes('experience') || q.includes('exp')){
+    ans="Yes, Charukhan is a Fresher (2026 Graduate). But he is NOT a zero-experience fresher.<br><br>His experience:<br>🏢 <b>5 Internships:</b> DNA Engineering (3 Months), Schneider Electric, Flipkart, Wipro Infrastructure, Sungwoo Hitech Hyundai<br>🚀 <b>8 Main Projects + 8 Mini Projects</b><br>📄 <b>Paper Presented</b> at RATSTEm-2026<br><br>So you get fresher salary + junior-level practical exposure.";
+  }
+  else if(q.includes('skill')){
+    ans="Skills: Python, Java, JavaScript, Embedded C, AI / ML, Gen AI, SQL / MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm. 💻<br><br>Strongest: Python + GenAI + EDA. He uses these in almost all projects.";
+  }
+  else if(q.includes('project')){
+    ans="Key Projects: 🚗 EV Smart Charging (Final Year + Paper), 🌾 AI Agriculture, 🌿 SIH Crop Health, 📄 Resume Screening, 🌦️ SkyCast, 📚 Library, 🚕 Cab Booking.<br><br>Tip: Go to Projects page and click any project card - You will see full details + GitHub link.";
+  }
+  else if(q.includes('intern')){
+    ans="Internships: DNA Engineering (3 Months - Chip Board and Embedded C), Schneider Electric (1 Month), Flipkart (40 Days), Wipro Infrastructure (1 Month), Sungwoo Hitech Hyundai (1 Month). 🏢<br><br>5 industries, 5 learnings. That is his biggest advantage over other freshers.";
+  }
+  else if(q.includes('sport')||q.includes('hockey')){
+    ans="Hockey - State Player and Team Captain. 🏑<br><br>What it teaches: Discipline, teamwork, pressure handling, never give up. Same mindset he uses in coding - Error vandha fix panni thirumba try pannuvaan.";
+  }
+  else if(q.includes('contact')||q.includes('hire')||q.includes('email')||q.includes('phone')){
+    ans="Contact Charukhan:<br>📞 Phone: +91 82207 87480<br>📧 Email: charukhan230@gmail.com<br>💻 GitHub: github.com/Charukhan23<br>🔗 LinkedIn: linkedin.com/in/charukhan-e-16372b307<br>📍 Chennai, Tamil Nadu";
+  }
+  else if(q.includes('hi')||q.includes('hello')||q.includes('hey')){
+    ans="Hello! 👋 I am JARVIS. Ask me:<br>• Why should I hire Charukhan?<br>• What will he do if hired?<br>• What benefit will I get?<br>• What is his strength?";
+  }
+  else if(q.includes('thank')){
+    ans="You are welcome! 😊 If you like his profile, please contact him - 📞 +91 82207 87480. He is waiting for a good opportunity.";
+  }
+  else{
+    ans="Good question! I am Charukhan's Assistant. I can answer about:<br><br>• Why hire Charukhan?<br>• What will he do if hired?<br>• What benefit will you get?<br>• Skills, Projects, Internships, Sports, Contact<br><br>Try asking: 'Why should I hire Charukhan?'";
+  }
   box.innerHTML+=`<div class="msg">JARVIS: ${ans}</div>`;inp.value='';box.scrollTop=box.scrollHeight;
 }
 </script>
