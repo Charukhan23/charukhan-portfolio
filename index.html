@@ -6,6 +6,7 @@
 <title>Charukhan E. | Fresher - Python & AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html{scroll-behavior:smooth}
 body{background:#111110;color:#fff;overflow-x:hidden}
 a{color:#10b981;text-decoration:none}
 .top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(17,17,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2a2a28;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
@@ -13,8 +14,7 @@ a{color:#10b981;text-decoration:none}
 .top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:#d4d4d4}.top nav a:hover{color:#10b981}
 .btn{background:#10b981;color:#111!important;padding:9px 16px;border-radius:999px;font-weight:700}
 .wrap{max-width:1150px;margin:auto;padding:0 20px}
-section{padding:85px 0 20px}
-/* HERO - Left Photo / Right Text */
+section{padding:85px 0 20px;scroll-margin-top:80px}
 .hero{display:flex;gap:45px;align-items:center;padding-top:140px}
 .hero-photo{flex:0 0 360px}
 .hero-photo img{width:100%;height:440px;object-fit:cover;object-position:top;border-radius:22px;border:3px solid #10b981;box-shadow:0 0 0 6px #1b1b19,0 20px 50px rgba(0,0,0,.6)}
@@ -24,13 +24,11 @@ section{padding:85px 0 20px}
 .hero-text p{color:#c9c9c9;line-height:1.7;max-width:560px;margin:10px 0 20px}
 .pills{display:flex;gap:10px;flex-wrap:wrap}.pills span{background:#1b1b19;border:1px solid #2e2e2c;padding:7px 12px;border-radius:999px;font-size:13px}
 .hero-btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}.hero-btns a{padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px}.ghost{border:1px solid #3a3a38;color:#fff!important}
-/* SECTION TITLE */
 h2{font-size:32px;margin-bottom:8px}h2 span{color:#10b981}.sub{color:#a3a3a3;margin-bottom:26px;line-height:1.6}
 .card{background:#1b1b19;border:1px solid #2b2b29;border-radius:18px;padding:20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .tag{display:inline-block;background:#0f2e25;color:#34d399;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:12px}
 .dot{width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block;margin-right:8px}
-/* PROJECTS - Module Style */
 .proj-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 16px}
 .proj-head h3{font-size:22px}.proj-head p{color:#a3a3a3;font-size:13px}
 .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -39,13 +37,9 @@ h2{font-size:32px;margin-bottom:8px}h2 span{color:#10b981}.sub{color:#a3a3a3;mar
 .mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
 .mini-card{background:#1b1b19;border:1px solid #2b2b29;border-radius:16px;padding:16px;min-height:115px}
 .mini-card h4{font-size:15px;margin:8px 0 6px}.mini-card p{color:#a3a3a3;font-size:12.5px;line-height:1.5}
-/* SKILLS */
-.skill-box{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:14px}.bar{background:#262624;height:8px;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#10b981;border-radius:99px}
-/* ANIME MASCOT */
-#mascot{position:fixed;right:18px;bottom:92px;z-index:60;text-align:center;transition:.3s}
+#mascot{position:fixed;right:18px;bottom:92px;z-index:60;text-align:center}
 #mascot img{width:118px;height:118px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #10b981;background:#1b1b19;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 #mascotBubble{background:#fff;color:#111;padding:9px 12px;border-radius:14px;font-size:13px;font-weight:700;max-width:190px;margin:0 auto 8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-/* JARVIS */
 #jarvisBtn{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:3px solid #38bdf8;background:radial-gradient(circle,#bae6fd 0%,#0ea5e9 35%,#0369a1 70%,#082f49 100%);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 0 25px #38bdf8,0 0 50px rgba(56,189,248,.5);font-size:11px}
 #jarvisBox{position:fixed;right:20px;bottom:95px;width:320px;max-width:calc(100vw - 40px);background:#151514;border:1px solid #38bdf8;border-radius:18px;z-index:70;display:none;overflow:hidden}
 #jarvisBox header{background:#0c4a6e;padding:14px;display:flex;gap:10px;align-items:center}
@@ -54,7 +48,7 @@ h2{font-size:32px;margin-bottom:8px}h2 span{color:#10b981}.sub{color:#a3a3a3;mar
 .msg{background:#262624;padding:10px 12px;border-radius:12px;margin-bottom:10px}
 #jarvisInput{display:flex;border-top:1px solid #2e2e2c}#jarvisInput input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:13px}#jarvisInput button{background:#38bdf8;border:0;padding:0 16px;font-weight:800;cursor:pointer}
 footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
-@media(max-width:850px){.hero{flex-direction:column;text-align:center}.hero-photo{flex:none;width:100%;max-width:360px}.hero-text h1{font-size:38px}.grid2,.grid3,.main-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr 1fr}.top nav{display:none}#mascot{bottom:95px}#mascot img{width:88px;height:88px}}
+@media(max-width:850px){.hero{flex-direction:column;text-align:center}.hero-photo{flex:none;width:100%;max-width:360px}.hero-text h1{font-size:38px}.grid2,.grid3,.main-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr 1fr}.top nav{display:none}#mascot img{width:88px;height:88px}}
 </style>
 </head>
 <body>
@@ -62,10 +56,9 @@ footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
 <div class="top"><div class="logo">CHARUKHAN<span>.</span></div><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#intern">Intern Exposure</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Hire Me</a></div>
 
 <div class="wrap">
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-photo">
-    <img src="profile.jpg" alt="Charukhan E.">
+    <img src="photo.jpg" alt="Charukhan E.">
     <p>📍 Chennai, Tamil Nadu • Open to Work</p>
   </div>
   <div class="hero-text">
@@ -77,28 +70,24 @@ footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about"><h2>About <span>Me</span></h2><p class="sub">Chibi Charukhan is watching - click About, Skills, Projects to see his dress change!</p>
 <div class="grid2">
 <div class="card"><h3><span class="dot"></span>My Story</h3><p style="color:#c9c9c9;line-height:1.7;margin-top:12px">I'm Charukhan from Chennai. I finished my degree and joined <b>TechPanda - 6 Months Generative AI Course</b> to become a strong Python Developer. I don't just watch tutorials - I build every project myself and push it to GitHub.</p><p style="color:#c9c9c9;line-height:1.7;margin-top:10px">My goal is simple: Get a fresher job where I can learn fast, build real products, and grow as a developer.</p></div>
 <div class="card"><h3><span class="dot"></span>Quick Facts</h3><p style="color:#c9c9c9;line-height:2;margin-top:10px">🎓 <b>Education:</b> College Graduate<br>💻 <b>Course:</b> TechPanda - Generative AI (6 Months)<br>📍 <b>Location:</b> Chennai, Tamil Nadu<br>🎯 <b>Goal:</b> Python / AI Fresher Role<br>💪 <b>Strength:</b> Building, Not Just Learning</p></div>
 </div></section>
 
-<!-- SKILLS -->
-<section id="skills"><h2>My <span>Skills</span></h2><p class="sub">Skills I use daily in TechPanda projects. AI / ML - not Self Learning.</p>
-<div class="card">
-<div class="skill-box"><span>🐍 Python</span><b>90%</b></div><div class="bar"><i style="width:90%"></i></div>
-<div class="skill-box"><span>🤖 Generative AI</span><b>85%</b></div><div class="bar"><i style="width:85%"></i></div>
-<div class="skill-box"><span>🧠 AI / ML</span><b>75%</b></div><div class="bar"><i style="width:75%"></i></div>
-<div class="skill-box"><span>🌐 HTML / CSS / JavaScript</span><b>82%</b></div><div class="bar"><i style="width:82%"></i></div>
-<div class="skill-box"><span>🗄️ MySQL / Database</span><b>78%</b></div><div class="bar"><i style="width:78%"></i></div>
-<div class="skill-box"><span>🔧 Git & GitHub</span><b>80%</b></div><div class="bar"><i style="width:80%"></i></div>
+<section id="skills"><h2>My <span>Skills</span></h2><p class="sub">Skills I use in my projects.</p>
+<div class="grid3">
+<div class="card"><h3>🐍 Python</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">Main language. All my projects are built in Python.</p></div>
+<div class="card"><h3>🤖 Generative AI</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">Learning Generative AI in TechPanda course.</p></div>
+<div class="card"><h3>🧠 AI / ML</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">Basics of AI & Machine Learning, used in Resume Screening.</p></div>
+<div class="card"><h3>🌐 HTML / CSS / JavaScript</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">For portfolio & web UI. Clean, responsive design.</p></div>
+<div class="card"><h3>🗄️ MySQL</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">Database for Library, Cab Booking & other projects.</p></div>
+<div class="card"><h3>🔧 Git & GitHub</h3><p style="color:#a3a3a3;font-size:14px;line-height:1.6;margin-top:8px">All my TechPanda projects are pushed to GitHub.</p></div>
 </div></section>
 
-<!-- PROJECTS -->
 <section id="projects"><h2>My <span>Projects</span></h2><p class="sub">All projects below are my real work. College projects are separate. TechPanda projects are all from my GitHub.</p>
 
-<!-- COLLEGE -->
 <div class="proj-head"><div><h3>🎓 College Projects</h3><p>Built during college</p></div><span class="tag">COLLEGE</span></div>
 <div class="grid3">
 <div class="card"><h4><span class="dot"></span>EV Charging Station</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Find & book EV charging slots easily.</p><span class="tag">IoT • College</span></div>
@@ -108,7 +97,6 @@ footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
 <div class="card"><h4><span class="dot"></span>Smart Home</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Control home devices smartly.</p><span class="tag">IoT • College</span></div>
 </div>
 
-<!-- TECHPANDA MAIN -->
 <div class="proj-head"><div><h3>🐼 TechPanda - Python Projects</h3><p>TechPanda - 6 Months Generative AI Course | All projects below are from GitHub</p></div><span class="tag">GITHUB • TECHPANDA</span></div>
 <div class="proj-head"><h3>⭐ Main Projects</h3><p>Big, full projects</p></div>
 <div class="main-grid">
@@ -135,41 +123,36 @@ footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
 </div>
 </section>
 
-<!-- INTERN -->
 <section id="intern"><h2>Intern <span>Exposure</span></h2><p class="sub">Real learning, not just certificates.</p>
 <div class="grid2">
 <div class="card"><h3>🐼 TechPanda - Generative AI</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">6 Months intensive course. Built 15+ Python projects, pushed all to GitHub. Learned Python, AI, Git, and how to build real apps.</p><span class="tag">6 MONTHS • TECHPANDA</span></div>
 <div class="card"><h3>🎓 College Projects & SIH</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">Built IoT projects - EV Charging, Smart Agriculture, Smart Home. Participated in Smart India Hackathon - Crop Health detection.</p><span class="tag">COLLEGE • SIH</span></div>
 </div></section>
 
-<!-- CONTACT -->
-<section id="contact"><h2>Let's <span>Talk</span></h2><p class="sub">Fresher role irundha, sollunga da! I am ready to learn and work hard.</p>
+<section id="contact"><h2>Let's <span>Talk</span></h2><p class="sub">Fresher role irundha, sollunga! I am ready to learn and work hard.</p>
 <div class="card" style="text-align:center;padding:30px">
 <h3 style="font-size:24px">Charukhan E. - Chennai</h3>
 <p style="color:#a3a3a3;margin:12px 0">Python Developer | Generative AI Learner</p>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="mailto:charukhan@example.com">📧 Email Me</a><a class="ghost" style="padding:12px 20px;border-radius:999px;border:1px solid #3a3a38;color:#fff!important" href="https://github.com/" target="_blank">💻 GitHub</a><a class="ghost" style="padding:12px 20px;border-radius:999px;border:1px solid #3a3a38;color:#fff!important" href="https://linkedin.com/" target="_blank">🔗 LinkedIn</a></div>
-<p style="color:#777;font-size:12px;margin-top:16px">Email / GitHub / LinkedIn link-a un link oda maathidu da!</p>
+<p style="color:#777;font-size:12px;margin-top:16px">Un real Email / GitHub / LinkedIn link-a anuppu da, naan idhula maathi tharen!</p>
 </div></section>
 <footer>© 2026 Charukhan E. • Built with Python Love • Chennai</footer>
 </div>
 
-<!-- ANIME MASCOT -->
 <div id="mascot"><div id="mascotBubble">Hi! I'm Chibi Charukhan 🎓</div><img id="mascotImg" src="anime-grad.png" alt="Chibi Charukhan"></div>
 
-<!-- JARVIS -->
 <button id="jarvisBtn" onclick="toggleJarvis()">JARVIS<br>●</button>
 <div id="jarvisBox"><header><div style="font-size:28px">🤖</div><div><b>J.A.R.V.I.S</b><small>Charukhan's Assistant • Online</small></div></header><div id="jarvisMsgs"><div class="msg">Hello Sir! I am JARVIS, Charukhan's Assistant. Ask me about his skills, projects, or contact! 👇<br><br>Try: <b>skills</b> / <b>projects</b> / <b>contact</b> / <b>college</b></div></div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
 
 <script>
-// Anime Mascot - Dress changes per section
 const mascotImg=document.getElementById('mascotImg');
 const bubble=document.getElementById('mascotBubble');
 const outfits={
   about:['anime-grad.png',"Hi! I'm Charukhan! 🎓"],
-  skills:['anime-dev.png',"Python ready! 💻"],
-  projects:['anime-dev.png',"Check my projects! 🔧"],
-  intern:['anime-formal.png',"Intern ready! 👔"],
-  contact:['anime-formal.png',"Hire Me! 👋"],
+  skills:['anime-grad.png',"Python ready! 💻"],
+  projects:['anime-grad.png',"Check my projects! 🔧"],
+  intern:['anime-grad.png',"Intern ready! 👔"],
+  contact:['anime-grad.png',"Hire Me! 👋"],
   home:['anime-grad.png',"Welcome! 🙋"]
 };
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
@@ -178,14 +161,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(outfits[id]){mascotImg.src=outfits[id][0];bubble.innerText=outfits[id][1];}
   });
 });
-// JARVIS - Text only, no voice
 function toggleJarvis(){const b=document.getElementById('jarvisBox');b.style.display=b.style.display==='block'?'none':'block';}
 function askJarvis(){
   const inp=document.getElementById('jarvisText');const q=inp.value.toLowerCase().trim();if(!q)return;
   const box=document.getElementById('jarvisMsgs');
   box.innerHTML+=`<div class="msg" style="background:#0c4a6e;text-align:right">You: ${inp.value}</div>`;
   let ans="Charukhan is a Python Developer from Chennai. He built Library, Cab Booking, Resume Screening & more in TechPanda. Type: skills / projects / contact";
-  if(q.includes('skill'))ans="Skills: Python 90%, Generative AI 85%, AI/ML 75%, HTML/CSS/JS 82%, MySQL 78%, GitHub 80%. He learns by building!";
+  if(q.includes('skill'))ans="Skills: Python, Generative AI, AI/ML, HTML/CSS/JS, MySQL, GitHub. He learns by building!";
   else if(q.includes('project'))ans="Main Projects: Library, Cab, Resume Screening, Sky Cast, Error Log Analyser, Spotify, Employee Bonus. All on GitHub - TechPanda course!";
   else if(q.includes('college'))ans="College: EV Charging, Smart Agriculture, SIH Crop Health, Smart Table, Smart Home.";
   else if(q.includes('contact')||q.includes('hire')||q.includes('mail'))ans="You can contact Charukhan via Email / GitHub / LinkedIn in Contact section. He is open to fresher roles in Chennai!";
