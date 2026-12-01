@@ -48,6 +48,7 @@ body{background:#0b0713;color:white}
 .mini h4{font-size:14px;color:white;line-height:1.4}
 .mini p{font-size:12px;color:#d1d5db;line-height:1.6;margin-top:6px}
 .mini a{color:#c084fc;font-size:12px;font-weight:bold;text-decoration:none;display:inline-block;margin-top:8px}
+.mini span{display:inline-block;background:#2e1a52;color:#e9d5ff;font-size:11px;padding:4px 8px;border-radius:20px;margin-top:8px}
 @media(max-width:600px){.mini-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -58,7 +59,7 @@ body{background:#0b0713;color:white}
 <div class="sidebar" id="side">
 <img src="photo.jpg" alt="Charukhan">
 <h2>CHARUKHAN E</h2>
-<p>✨ Gen AI Developer<br>Python | Java | JavaScript<br>📍 Chennai, India</p>
+<p>✨ Gen AI Developer<br>Python | LLM | RAG | Chatbots<br>📍 Chennai, India</p>
 <a onclick="showPage('home',this)" class="active">🏠 Home</a>
 <a onclick="showPage('about',this)">👤 About Me</a>
 <a onclick="showPage('projects',this)">🚀 Projects</a>
@@ -78,9 +79,9 @@ body{background:#0b0713;color:white}
 <div class="about-box">
 <h2>👤 About Me - In Short</h2>
 <p>Hello, I am <b>Charukhan E</b> from Chennai, Tamil Nadu. I am a B.E. Electronics and Communication Engineering graduate (2026) from <b>Loyola Institute of Technology</b>, with <b>CGPA 8.6 / 10</b>.</p>
-<p>I am an aspiring <b>Software Developer</b> focused on <b>Python, Java, JavaScript and Generative AI</b>. I believe in learning by building real projects, not just theory.</p>
+<p>I am a <b>Gen AI Developer</b> focused on building real AI products - <b>AI Chatbots, RAG Systems, LLM Apps, and AI Automation</b> using Python.</p>
 <p>I have built an <b>AI Platform for Smart Agriculture</b>, a <b>Smart India Hackathon Project on Crop Health Monitoring</b>, and my Final Year Project on <b>Wireless Charging for Electric Vehicles</b>, which was presented at an International Conference.</p>
-<p>I have completed <b>5 industry internships</b> across Automation, Electrical, Logistics and Quality. My goal is to secure a Software Development / GenAI role and grow as a developer who builds AI-powered products.</p>
+<p>I have completed <b>5 industry internships</b> across Automation, Electrical, Logistics and Quality. My goal is to work as a Gen AI / Software Developer building AI-powered products.</p>
 <p><b>👉 Click the menu on the top left to view my Projects, Internships, Skills and Contact.</b></p>
 </div>
 <p class="hint">☰ Click the menu - All sections open one by one</p>
@@ -90,11 +91,18 @@ body{background:#0b0713;color:white}
 <div class="left">
 <h2>👤 About Me</h2>
 <div class="card">
-<p>I am <b>Charukhan E</b>, a curious and hardworking developer from Chennai. My journey started in Electronics and Communication Engineering, but my passion moved towards Software and Artificial Intelligence.</p>
-<p style="margin-top:10px">In college, I realised that marks alone are not enough. So I started building. I learned Python, Java, JavaScript, then Generative AI, Prompt Engineering, and AI / ML fundamentals from NPTEL, IISc Bangalore.</p>
-<p style="margin-top:10px">Today, I can build web applications, AI tools, dashboards and IoT projects. I have worked in real companies during internships, and I have seen how factories work, how logistics works, and how quality is maintained. That real experience makes me different from others who only have certificates.</p>
+<p>I am <b>Charukhan E</b>, a Gen AI Developer from Chennai. My journey started in Electronics and Communication Engineering, but my passion moved towards Software and Artificial Intelligence.</p>
+<p style="margin-top:10px">I learned Python, Java, JavaScript, then I moved deep into Generative AI. I studied <b>AI: Concepts and Techniques - NPTEL, IISc Bangalore</b> and separately I studied <b>AI / ML</b> on my own by building projects.</p>
+<p style="margin-top:10px"><b>🤖 What I Build as a Gen AI Developer:</b><br>
+- <b>AI Chatbots:</b> WhatsApp Chatbots, Website Chatbots, Customer Support Bots that answer 24/7<br>
+- <b>RAG Systems:</b> Chat with your PDF / Docs / Excel - AI answers only from your data<br>
+- <b>LLM Apps:</b> Apps using OpenAI, Gemini, Prompt Engineering, LangChain concepts<br>
+- <b>AI Tools:</b> Role Matcher, Content Generator, Smart Agriculture AI, Crop Disease Detection<br>
+- <b>AI Automation:</b> Automating repetitive business tasks with AI + Python</p>
+<p style="margin-top:10px">I don't just learn theory. I build. Every concept I learn, I convert it into a working project - a chatbot, a tool, or a dashboard. That is how I learned Gen AI.</p>
+<p style="margin-top:10px">I have worked in real companies during internships, and I have seen how factories work, how logistics works, and how quality is maintained. That real experience makes me different from others who only have certificates.</p>
 <p style="margin-top:10px"><b>🎓 Education:</b><br>B.E. ECE - Loyola Institute of Technology - CGPA 8.6 / 10 - 2022 to 2026<br>HSC - JMJ Matriculation Higher Secondary School - 76.8% - 2022<br>SSLC - Sri Sankara Vidyalaya - 81.8% - 2020</p>
-<p style="margin-top:10px"><b>💡 What I Believe:</b> Learn by building. Build to get hired. Never stop learning.</p>
+<p style="margin-top:10px"><b>💡 What I Believe:</b> Learn by building. Build AI that solves real problems. Never stop learning.</p>
 <p style="margin-top:10px"><b>🗣️ Languages:</b> Tamil, English | <b>📍 Location:</b> Chennai, Tamil Nadu, India</p>
 </div>
 </div>
@@ -103,11 +111,12 @@ body{background:#0b0713;color:white}
 <div id="projects" class="page">
 <div class="left">
 <h2>🚀 My Projects</h2>
-<p style="color:#d1d5db;font-size:14px;line-height:1.7">My projects are divided into 3 categories - College Projects, Gen AI Projects, and TechPanda Python Practice Projects. Click on GitHub to view the code.</p>
+<p style="color:#d1d5db;font-size:14px;line-height:1.7">My projects are divided into 3 categories - Gen AI Projects, College Projects, and Python Projects. Click on GitHub to view the code.</p>
 <a href="https://github.com/Charukhan23" target="_blank" class="btn-outline">🔗 View All Projects on GitHub - github.com/Charukhan23</a>
 
 <div class="section-title">🤖 Gen AI Projects</div>
 <div class="card"><small>⭐ GEN AI</small><h3 style="margin-top:8px">Smart Role Matcher</h3><p>A Python based Role Recommendation System. It matches a student profile using CGPA and skills and suggests the most suitable job roles.</p><p><b>🛠️ Technologies:</b> Python, Skills Matching, CGPA Logic</p><a href="https://github.com/Charukhan23" target="_blank" class="btn-outline">View on GitHub →</a></div>
+<div class="card"><small>🤖 AI CHATBOT / RAG</small><h3 style="margin-top:8px">AI Chatbot & RAG Assistant</h3><p>An AI chatbot that can answer questions from documents. User uploads PDF / Text, AI reads it and answers using RAG - Retrieval Augmented Generation. No hallucination, only from your data.</p><p><b>🛠️ Technologies:</b> Python, LLM, RAG, Prompt Engineering</p></div>
 
 <div class="section-title">🎓 College Projects</div>
 <div class="card"><small>⭐ FINAL YEAR PROJECT</small><h3 style="margin-top:8px">Smart Charging System for EVs Using Wireless Power Transfer</h3><p>This is my final year project. The problem is simple: EV charging has issues with wires, waiting time and parking. My solution is wireless charging. When a car is parked, it starts charging automatically. It also supports charging while travelling.</p><p>I built a real-time web dashboard to monitor charging data, battery level, parking mode and travel mode. This project was selected and I <b>presented a paper at the International Conference RATSTEm-2026</b>.</p><p><b>🛠️ Technologies:</b> Embedded C, Python, IoT, Wireless Power Transfer, Real-Time Monitoring</p></div>
@@ -116,23 +125,23 @@ body{background:#0b0713;color:white}
 <div class="card"><small>💡 EMBEDDED / PLC</small><h3 style="margin-top:8px">Modern Touch-Sensor RGB LED Smart Table</h3><p>A smart table that changes light when you touch it. I designed control firmware with PLC-based touch sensor input and RGB LED logic for interactive lighting response.</p><p><b>🛠️ Technologies:</b> PLC, Embedded, Touch Sensor, RGB LED</p></div>
 <div class="card"><small>🏠 IOT / RASPBERRY PI</small><h3 style="margin-top:8px">Smart Home Lighting Automation</h3><p>Home lighting that turns off automatically when no one is in the room, and turns on when someone enters. It uses sensor-based triggers and remote monitoring through a mini network.</p><p><b>🛠️ Technologies:</b> Raspberry Pi, IoT, Sensors</p></div>
 
-<div class="section-title">📚 TechPanda - Python Practice Projects - From GitHub</div>
-<p style="color:#d1d5db;font-size:13px;line-height:1.7;margin-bottom:12px">These are hands-on Python projects I built during my TechPanda Generative AI course to master OOP, Functions, Abstraction and Data Structures. All code is on my GitHub profile: github.com/Charukhan23</p>
+<div class="section-title">🐍 Python Projects - Biggest Projects - From GitHub</div>
+<p style="color:#d1d5db;font-size:13px;line-height:1.7;margin-bottom:12px">These are my biggest Python projects I built during my TechPanda Generative AI course to master OOP, Functions, Abstraction and Data Structures. All code is on my GitHub profile: github.com/Charukhan23</p>
 <div class="mini-grid">
-<div class="mini"><h4>Library Management</h4><p>I built a Library Management System in Python using inheritance.</p><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Cab Booking Fare Management System</h4><p>Build the application step by step, test every function in Python.</p><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway Abstraction</h4><p>I built a payment system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Payment_Gateway_Abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway MiniTask</h4><p>I built a mini payment gateway in Python using classes.</p><a href="https://github.com/Charukhan23/Payment_Gateway_MiniTask" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Online Shopping Cart</h4><p>A Python-based online shopping cart module designed to handle customers and orders.</p><a href="https://github.com/Charukhan23/Online-shopping-cart" target="_blank">View Code →</a></div>
-<div class="mini"><h4>SPOTIFY-PLAYLIST</h4><p>A Python based application that integrates with the Spotify Web API to automate playlists.</p><a href="https://github.com/Charukhan23/SPOTIFY-PLAYLIST" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Class Bank Account</h4><p>Using Class in Python code I created a bank account, withdrawal, balance check.</p><a href="https://github.com/Charukhan23/Class_Bank_account" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Notification System using Abstraction</h4><p>I built a notification system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Notification_system_using_abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>ATM PIN SIMULATION</h4><p>Simulation of ATM pin and proceed 3 attempts, if more than 3 attempts it blocks.</p><a href="https://github.com/Charukhan23/ATM_PIN_SIMULATION" target="_blank">View Code →</a></div>
-<div class="mini"><h4>EB BILL CALCULATOR</h4><p>Calculating EB Bill like tariff, subsidy and offers.</p><a href="https://github.com/Charukhan23/EB_BILL_CALCULATOR" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Blood Donation Details Rules</h4><p>Blood donation details and what are the rules should be followed.</p><a href="https://github.com/Charukhan23/blood_donation_details_rules" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Friendly Food Order Management</h4><p>Collecting customer details, handling strings, working with orders.</p><a href="https://github.com/Charukhan23/Friendly-food-order-management-system" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Calculate Employee Bonus</h4><p>Calculating employees bonus based on rating and salary.</p><a href="https://github.com/Charukhan23/calculate_employee_bonus" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Guessing Secret Numbers</h4><p>A Python code used to find the guessing number game.</p><a href="https://github.com/Charukhan23/Guessing_Secret_numbers" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Library Management</h4><p>I built a Library Management System in Python using inheritance.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Cab Booking Fare Management System</h4><p>Build the application step by step, test every function in Python.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Payment Gateway Abstraction</h4><p>I built a payment system in Python using abstraction.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Payment_Gateway_Abstraction" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Payment Gateway MiniTask</h4><p>I built a mini payment gateway in Python using classes.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Payment_Gateway_MiniTask" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Online Shopping Cart</h4><p>A Python-based online shopping cart module designed to handle customers and orders.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Online-shopping-cart" target="_blank">View Code →</a></div>
+<div class="mini"><h4>SPOTIFY-PLAYLIST</h4><p>A Python based application that integrates with the Spotify Web API to automate playlists.</p><span>Python</span><br><a href="https://github.com/Charukhan23/SPOTIFY-PLAYLIST" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Class Bank Account</h4><p>Using Class in Python code I created a bank account, withdrawal, balance check.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Class_Bank_account" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Notification System using Abstraction</h4><p>I built a notification system in Python using abstraction.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Notification_system_using_abstraction" target="_blank">View Code →</a></div>
+<div class="mini"><h4>ATM PIN SIMULATION</h4><p>Simulation of ATM pin and proceed 3 attempts, if more than 3 attempts it blocks.</p><span>Python</span><br><a href="https://github.com/Charukhan23/ATM_PIN_SIMULATION" target="_blank">View Code →</a></div>
+<div class="mini"><h4>EB BILL CALCULATOR</h4><p>Calculating EB Bill like tariff, subsidy and offers.</p><span>Python</span><br><a href="https://github.com/Charukhan23/EB_BILL_CALCULATOR" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Blood Donation Details Rules</h4><p>Blood donation details and what are the rules should be followed.</p><span>Python</span><br><a href="https://github.com/Charukhan23/blood_donation_details_rules" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Friendly Food Order Management</h4><p>Collecting customer details, handling strings, working with orders.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Friendly-food-order-management-system" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Calculate Employee Bonus</h4><p>Calculating employees bonus based on rating and salary.</p><span>Python</span><br><a href="https://github.com/Charukhan23/calculate_employee_bonus" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Guessing Secret Numbers</h4><p>A Python code used to find the guessing number game.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Guessing_Secret_numbers" target="_blank">View Code →</a></div>
 </div>
 
 </div>
@@ -173,8 +182,8 @@ body{background:#0b0713;color:white}
 <div id="skills" class="page">
 <div class="left">
 <h2>💻 Skills</h2>
-<div class="card"><p><b>💻 Programming Languages:</b></p><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">Embedded C</span><p style="margin-top:14px"><b>🤖 AI / GenAI:</b></p><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">AI / ML - NPTEL IISc</span><span class="tag">Certified GenAI - TechPanda</span><p style="margin-top:14px"><b>🛠️ Tools:</b></p><span class="tag">PyCharm</span><span class="tag">Streamlit</span><span class="tag">VS Code</span><span class="tag">MATLAB</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Zoho Creator</span></div>
-<div class="card"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ Zoho Creator Student Training - Young Creators Program (2025)<br>✅ Artificial Intelligence: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)<br>✅ Placement Aptitude Training 40 hrs - AptrikZ (2025)</p><p style="margin-top:8px"><b>🌟 Achievements:</b> Paper at RATSTEm-2026 International Conference, Smart India Hackathon Participant, 5 Industry Internships Completed</p></div>
+<div class="card"><p><b>💻 Programming Languages:</b></p><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">Embedded C</span><p style="margin-top:14px"><b>🤖 AI / GenAI:</b></p><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">AI Chatbots</span><span class="tag">AI / ML</span><span class="tag">AI: Concepts and Techniques - NPTEL, IISc</span><span class="tag">Certified GenAI - TechPanda</span><p style="margin-top:14px"><b>🛠️ Tools:</b></p><span class="tag">PyCharm</span><span class="tag">Streamlit</span><span class="tag">VS Code</span><span class="tag">MATLAB</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Zoho Creator</span></div>
+<div class="card"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ Zoho Creator Student Training - Young Creators Program (2025)<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)<br>✅ Placement Aptitude Training 40 hrs - AptrikZ (2025)</p><p style="margin-top:8px"><b>🌟 Achievements:</b> Paper at RATSTEm-2026 International Conference, Smart India Hackathon Participant, 5 Industry Internships Completed</p></div>
 </div>
 </div>
 
