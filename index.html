@@ -5,63 +5,49 @@
 <title>E CHARUKHAN | Gen AI Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#111110;color:#fff;overflow-x:hidden}
-a{color:#10b981;text-decoration:none}
-.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(17,17,16,.95);border-bottom:1px solid #2a2a28;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
-.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo span{color:#10b981}
-.top nav{display:flex;gap:16px;font-size:13px}.top nav a{color:#d4d4d4;cursor:pointer}.top nav a:hover,.top nav a.active{color:#10b981}
-.btn{background:#10b981;color:#111!important;padding:9px 16px;border-radius:999px;font-weight:700;border:0;cursor:pointer}
-.btn-github{background:#000!important;color:#fff!important;border:1px solid #444!important}
+body{background:#0F1115;color:#fff;overflow-x:hidden}
+a{color:#fff;text-decoration:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:#0F1115;border-bottom:1px solid #26282e;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:1.5px;color:#fff;white-space:nowrap}
+.top nav{display:flex;gap:18px;font-size:13px;flex-wrap:wrap}.top nav a{color:#b8b8b8;cursor:pointer;white-space:nowrap}.top nav a:hover,.top nav a.active{color:#fff}
+.btn{background:#fff;color:#111!important;padding:10px 18px;border-radius:999px;font-weight:700;border:0;cursor:pointer}
+.btn-outline{background:transparent!important;color:#fff!important;border:1px solid #3a3a38!important}
+.btn-github{background:#fff!important;color:#111!important}
 .btn-linkedin{background:#0A66C2!important;color:#fff!important}
 .btn-portfolio{background:#7c3aed!important;color:#fff!important}
-.btn-mail{background:#10b981!important;color:#111!important}
-.wrap{max-width:1150px;margin:auto;padding:0 20px;padding-top:95px;min-height:100vh;padding-bottom:180px}
+.btn-mail{background:#fff!important;color:#111!important}
+.wrap{max-width:1150px;margin:auto;padding:0 20px;padding-top:95px;min-height:100vh;padding-bottom:60px}
 .page{display:none;animation:fadeUp .45s ease}.page.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.hero{display:flex;gap:40px;align-items:center}
-.hero-photo{flex:0 0 340px}.hero-photo img{width:100%;height:420px;object-fit:cover;object-position:top;border-radius:22px;border:3px solid #10b981}
+.hero{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.hero-photo{width:100%}.hero-photo img{width:100%;height:420px;object-fit:cover;object-position:top;border-radius:22px;border:1px solid #2a2a2a}
 .hero-photo p{text-align:center;margin-top:10px;color:#a3a3a3;font-size:13px}
-.hero-text h1{font-size:50px;line-height:1.05}.hero-text h1 span{color:#10b981}
-.badge{display:inline-block;background:#1b1b19;border:1px solid #10b981;color:#10b981;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;margin:14px 0}
+.hero-text{padding-top:10px}
+.hero-text h1{font-size:48px;line-height:1.1;color:#fff}
+.badge{display:inline-block;background:#1b1b19;border:1px solid #3a3a38;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:14px 0;letter-spacing:.3px}
 .hero-text p{color:#c9c9c9;line-height:1.7;max-width:560px;margin:10px 0 18px}
-.pills{display:flex;gap:10px;flex-wrap:wrap}.pills span{background:#1b1b19;border:1px solid #2e2e2c;padding:7px 12px;border-radius:999px;font-size:13px}
-h2{font-size:32px;margin-bottom:22px}h2 span{color:#10b981}
-.card{background:#1b1b19;border:1px solid #2b2b29;border-radius:18px;padding:20px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.pills span{background:#1b1b19;border:1px solid #2e2e2c;padding:7px 12px;border-radius:999px;font-size:13px;color:#fff}
+h2{font-size:32px;margin-bottom:22px;color:#fff}
+h3{color:#fff}
+.card{background:#17191f;border:1px solid #26282e;border-radius:18px;padding:20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.tag{display:inline-block;background:#0f2e25;color:#34d399;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:12px}
-.dot{width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block;margin-right:8px}
-.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.main-card{background:#1b1b19;border:1px solid #2b2b29;border-radius:18px;padding:20px}.main-card h4{font-size:19px;margin:8px 0}.main-card p{color:#a3a3a3;font-size:14px;line-height:1.6}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.mini-card{background:#1b1b19;border:1px solid #2b2b29;border-radius:16px;padding:15px}.mini-card h4{font-size:14px;margin:8px 0 5px}.mini-card p{color:#a3a3a3;font-size:12.5px}
-#mascot{position:fixed;bottom:8px;left:0;z-index:60;text-align:center;cursor:pointer;animation:walkAcross 16s linear infinite}
-@keyframes walkAcross{
-  0%{left:-160px;transform:scaleX(1)}
-  49%{left:calc(100vw - 140px);transform:scaleX(1)}
-  50%{left:calc(100vw - 140px);transform:scaleX(-1)}
-  99%{left:-160px;transform:scaleX(-1)}
-  100%{left:-160px;transform:scaleX(1)}
-}
-#mascot img{width:130px;height:170px;object-fit:contain;object-position:bottom;border:none;border-radius:0;background:transparent;filter:drop-shadow(0 10px 15px rgba(0,0,0,.6));animation:walkBob .45s ease-in-out infinite}
-@keyframes walkBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
-#mascot:hover img{transform:scale(1.08)}
-#mascot.jump img{animation:jumpUp .7s ease !important}
-@keyframes jumpUp{0%{transform:translateY(0)}40%{transform:translateY(-55px) scale(1.08)}100%{transform:translateY(0)}}
-#mascot.hockey img{animation:hockeySwing 1s ease-in-out infinite !important}
-@keyframes hockeySwing{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
-#mascotBubble{background:#fff;color:#111;padding:8px 12px;border-radius:14px;font-size:13px;font-weight:700;max-width:230px;margin:0 auto 2px;box-shadow:0 10px 25px rgba(0,0,0,.5);white-space:nowrap}
-#hockeyBall{position:fixed;bottom:18px;left:0;width:18px;height:18px;background:#facc15;border-radius:50%;z-index:59;display:none;box-shadow:0 0 15px #facc15}
-#jarvisBtn{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:3px solid #38bdf8;background:radial-gradient(circle,#bae6fd,#0ea5e9 35%,#0369a1 70%);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 0 25px #38bdf8;font-size:11px}
-#jarvisBox{position:fixed;right:20px;bottom:95px;width:320px;max-width:calc(100vw - 40px);background:#151514;border:1px solid #38bdf8;border-radius:18px;z-index:70;display:none;overflow:hidden}
-#jarvisBox header{background:#0c4a6e;padding:14px}#jarvisMsgs{padding:14px;height:240px;overflow:auto;font-size:13.5px}.msg{background:#262624;padding:10px;border-radius:12px;margin-bottom:10px}
-#jarvisInput{display:flex;border-top:1px solid #2e2e2c}#jarvisInput input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:12px}#jarvisInput button{background:#38bdf8;border:0;padding:0 14px;font-weight:800;cursor:pointer}
-.viva{background:linear-gradient(135deg,#2e1065,#7c3aed,#a855f7);border-radius:20px;padding:28px;text-align:center;margin-top:24px}
-.viva h3{font-size:28px}.viva p{color:#e9d5ff;line-height:1.7;margin-top:10px}
+.tag{display:inline-block;background:#22242b;color:#d4d4d4;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-top:12px}
+.dot{width:8px;height:8px;background:#fff;border-radius:50%;display:inline-block;margin-right:8px}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.main-card{background:#17191f;border:1px solid #26282e;border-radius:18px;padding:20px}.main-card h4{font-size:19px;margin:8px 0;color:#fff}.main-card p{color:#a3a3a3;font-size:14px;line-height:1.6}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.mini-card{background:#17191f;border:1px solid #26282e;border-radius:16px;padding:15px}.mini-card h4{font-size:14px;margin:8px 0 5px;color:#fff}.mini-card p{color:#a3a3a3;font-size:12.5px}
+#jarvisBtn{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:1px solid #444;background:#1e1e1e;color:#fff;font-weight:900;cursor:pointer;font-size:11px}
+#jarvisBox{position:fixed;right:20px;bottom:95px;width:320px;max-width:calc(100vw - 40px);background:#151514;border:1px solid #333;border-radius:18px;z-index:70;display:none;overflow:hidden}
+#jarvisBox header{background:#222;padding:14px}#jarvisMsgs{padding:14px;height:240px;overflow:auto;font-size:13.5px}.msg{background:#262624;padding:10px;border-radius:12px;margin-bottom:10px}
+#jarvisInput{display:flex;border-top:1px solid #2e2e2c}#jarvisInput input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:12px}#jarvisInput button{background:#fff;color:#111;border:0;padding:0 14px;font-weight:800;cursor:pointer}
+.viva{background:#17191f;border:1px solid #26282e;border-radius:20px;padding:28px;text-align:center;margin-top:24px}
+.viva h3{font-size:28px;color:#fff}.viva p{color:#c9c9c9;line-height:1.7;margin-top:10px}
 footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
-@media(max-width:850px){.hero{flex-direction:column;text-align:center}.hero-photo{flex:none;width:100%;max-width:340px}.hero-text h1{font-size:36px}.grid2,.grid3,.main-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr 1fr}.top nav{display:none}#mascot img{width:100px;height:130px}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.hero-photo{width:100%;max-width:340px;margin:auto}.hero-text h1{font-size:36px}.grid2,.grid3,.main-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr 1fr}.top nav{display:none}}
 </style>
 </head>
 <body>
 
-<div class="top"><div class="logo" onclick="showPage('home')"><span>E</span> CHARUKHAN</div>
+<div class="top"><div class="logo" onclick="showPage('home')">E CHARUKHAN</div>
 <nav>
 <a id="link-home" class="active" onclick="showPage('home')">Home</a>
 <a id="link-about" onclick="showPage('about')">About</a>
@@ -79,15 +65,15 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 <div class="hero">
 <div class="hero-photo"><img src="photo.jpg" alt="Charukhan"><p>Chennai, Tamil Nadu | Open to Work</p></div>
 <div class="hero-text"><span class="badge">B.E ECE | GEN AI DEVELOPER | CGPA 8.6</span>
-<h1>Hi, I'm<br><span>Charukhan E.</span></h1>
+<h1>Hi, I'm<br>Charukhan E.</h1>
 <p><b>Gen AI Developer | Python Developer</b><br>B.E Electronics and Communication Engineering graduate (2026) from Loyola Institute of Technology. 5 Projects and 5 Industry Internships. I learn by building real, working solutions.</p>
-<div class="pills"><span>Python</span><span>Generative AI</span><span>AI / ML</span><span>Embedded C</span><span>HTML / CSS / JS</span></div>
-<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="showPage('about')">About Me</button><button class="btn" style="background:transparent;border:1px solid #3a3a38;color:#fff" onclick="showPage('projects')">View Projects</button></div>
+<div class="pills"><span>Python</span><span>Java</span><span>JavaScript</span><span>Embedded C</span><span>AI / ML</span><span>Gen AI</span><span>SQL</span><span>EDA & EDL</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="showPage('about')">About Me</button><button class="btn btn-outline" onclick="showPage('projects')">View Projects</button></div>
 </div></div>
 </div>
 
 <div id="page-about" class="page">
-<h2>About <span>Me</span></h2>
+<h2>About Me</h2>
 <div class="grid2">
 <div class="card"><h3><span class="dot"></span>My Story</h3><p style="color:#c9c9c9;line-height:1.7;margin-top:12px">I am Charukhan from Chennai. I completed B.E Electronics and Communication Engineering at Loyola Institute of Technology (2022-2026) with a CGPA of 8.6. I completed a 6-month Generative AI course at TechPanda and built over 15 Python projects. I focus on building, testing, and publishing my work on GitHub.</p><p style="color:#c9c9c9;line-height:1.7;margin-top:10px">My goal is to join a team as a GenAI / Python Developer, where I can learn quickly and contribute to real AI products.</p></div>
 <div class="card"><h3><span class="dot"></span>Quick Facts</h3><p style="color:#c9c9c9;line-height:2;margin-top:10px"><b>Education:</b> B.E ECE, Loyola Institute of Technology - 8.6 CGPA<br><b>Course:</b> TechPanda - Generative AI (6 Months)<br><b>Location:</b> Chennai, Tamil Nadu<br><b>Goal:</b> GenAI / Python Developer<br><b>Sports:</b> Hockey - State Player and Captain</p></div>
@@ -95,21 +81,22 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 <p style="margin-top:18px"><button class="btn" onclick="showPage('skills')">Next - My Skills</button></p>
 </div>
 
+<!-- SKILLS - HTML / CSS MATTUM EDUTHUTEN, MATHA ELLAM IRUKKU -->
 <div id="page-skills" class="page">
-<h2>My <span>Skills</span></h2>
-<h3 style="margin-bottom:12px">AI and GenAI</h3>
+<h2>My Skills</h2>
+<h3 style="margin-bottom:12px">Programming Languages</h3>
+<div class="grid3">
+<div class="card"><h3>Python</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Primary language. All major projects are built in Python.</p></div>
+<div class="card"><h3>Java</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Core Java. Object-oriented programming and application development.</p></div>
+<div class="card"><h3>JavaScript</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Interactive applications and project logic.</p></div>
+<div class="card"><h3>Embedded C</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Chip board development and Embedded C programming at DNA Engineering.</p></div>
+<div class="card"><h3>SQL / MySQL</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Database queries, data management, MySQL for Library and Cab Booking projects.</p></div>
+</div>
+<h3 style="margin:22px 0 12px">AI and Data</h3>
 <div class="grid3">
 <div class="card"><h3>Generative AI</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">TechPanda Certified. Prompt Engineering and GenAI applications.</p></div>
 <div class="card"><h3>AI / ML</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">NDVI Analysis, Crop Health Monitoring, Resume Screening.</p></div>
-<div class="card"><h3>Prompt Engineering</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Designing clear and effective prompts for better AI output.</p></div>
-</div>
-<h3 style="margin:22px 0 12px">Programming</h3>
-<div class="grid3">
-<div class="card"><h3>Python</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Primary language. All major projects are built in Python.</p></div>
-<div class="card"><h3>C / Embedded C</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Chip board development and Embedded C programming at DNA Engineering.</p></div>
-<div class="card"><h3>Java (Basic)</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Core Java - DevTown Certified.</p></div>
-<div class="card"><h3>HTML / CSS / JS</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Web Dashboards, Portfolio, and Streamlit UI.</p></div>
-<div class="card"><h3>MySQL</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Database for Library and Cab Booking projects.</p></div>
+<div class="card"><h3>EDA & EDL</h3><p style="color:#a3a3a3;font-size:14px;margin-top:8px">Exploratory Data Analysis and Exploratory Data Loading. Understanding data, finding patterns, and preparing data for AI models.</p></div>
 </div>
 <h3 style="margin:22px 0 12px">Tools and Platforms</h3>
 <div class="grid3">
@@ -124,7 +111,7 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 </div>
 
 <div id="page-achieve" class="page">
-<h2>Achievements and <span>Certificates</span></h2>
+<h2>Achievements and Certificates</h2>
 <h3 style="margin-bottom:12px">Achievements</h3>
 <div class="grid2">
 <div class="card"><h3>Paper Presented - RATSTEm-2026</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:8px">Presented the paper "Smart Charging System for EVs Using Wireless Power Transfer" at the International Conference RATSTEm-2026, Loyola Institute of Technology.</p></div>
@@ -145,17 +132,17 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 </div>
 
 <div id="page-projects" class="page">
-<h2>My <span>Projects</span></h2>
+<h2>My Projects</h2>
 <h3 style="margin:20px 0 12px">Main Projects</h3>
 <div class="main-grid">
-<div class="main-card"><span class="dot"></span><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling. Embedded C, Python, IoT. Paper presented at RATSTEm-2026.</p><span class="tag">FINAL YEAR | EMBEDDED C | IOT</span></div>
-<div class="main-card"><span class="dot"></span><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers. NDVI and Machine Learning.</p><span class="tag">PYTHON | STREAMLIT | ML</span></div>
-<div class="main-card"><span class="dot"></span><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data. Monitoring crop health, soil condition, and pest risk.</p><span class="tag">SIH | AI | CLOUD</span></div>
-<div class="main-card"><span class="dot"></span><h4>Resume Screening System</h4><p>Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">PYTHON | AI</span></div>
-<div class="main-card"><span class="dot"></span><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">PYTHON | API</span></div>
-<div class="main-card"><span class="dot"></span><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete CRUD with MySQL.</p><span class="tag">PYTHON | MYSQL</span></div>
-<div class="main-card"><span class="dot"></span><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">PYTHON</span></div>
-<div class="main-card"><span class="dot"></span><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">PYTHON | TOOL</span></div>
+<div class="main-card"><span class="dot"></span><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling. Embedded C, Python, IoT. Paper presented at RATSTEm-2026.</p><span class="tag">FINAL YEAR | EMBEDDED C | PYTHON</span></div>
+<div class="main-card"><span class="dot"></span><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers. NDVI and Machine Learning.</p><span class="tag">PYTHON | STREAMLIT | AI / ML</span></div>
+<div class="main-card"><span class="dot"></span><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data. Monitoring crop health, soil condition, and pest risk.</p><span class="tag">SIH | AI / ML | PYTHON</span></div>
+<div class="main-card"><span class="dot"></span><h4>Resume Screening System</h4><p>Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">PYTHON | AI / ML</span></div>
+<div class="main-card"><span class="dot"></span><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">PYTHON | JAVASCRIPT</span></div>
+<div class="main-card"><span class="dot"></span><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete database management with MySQL.</p><span class="tag">PYTHON | MYSQL | JAVA</span></div>
+<div class="main-card"><span class="dot"></span><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">PYTHON | MYSQL</span></div>
+<div class="main-card"><span class="dot"></span><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">PYTHON | EDA</span></div>
 </div>
 <h3 style="margin:28px 0 12px">Mini Projects</h3>
 <div class="mini-grid">
@@ -170,22 +157,21 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 </div>
 </div>
 
-<!-- INTERN - CLEANED - NO META LINES, NO CIRCLE IMAGE, NO TechPanda -->
 <div id="page-intern" class="page">
-<h2>Intern <span>Exposure</span></h2>
+<h2>Intern Exposure</h2>
 <div class="grid2">
-<div class="card"><h3>DNA Engineering</h3><p style="color:#10b981;font-size:13px;margin:6px 0">PLC Automation Intern | 3 Months</p><p style="color:#a3a3a3;line-height:1.7">Studied chip board manufacturing. Developed <b>Embedded C programs</b>, PLC logic, and performed automation testing. Learned the complete process of building a chip board.</p><span class="tag">PLC | EMBEDDED C | CHIP BOARD</span></div>
-<div class="card"><h3>Schneider Electric</h3><p style="color:#10b981;font-size:13px;margin:6px 0">Electrical Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed preventive maintenance, electrical inspection, and fault documentation. Gained on-field experience with real electrical systems.</p><span class="tag">ELECTRICAL | MAINTENANCE</span></div>
-<div class="card"><h3>Flipkart</h3><p style="color:#10b981;font-size:13px;margin:6px 0">Logistics Intern | 40 Days</p><p style="color:#a3a3a3;line-height:1.7">Worked in logistics operations, inventory tracking, and order validation. Learned how the backend of a large e-commerce company operates.</p><span class="tag">LOGISTICS | INVENTORY</span></div>
-<div class="card"><h3>Wipro Infrastructure</h3><p style="color:#10b981;font-size:13px;margin:6px 0">Quality Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed hydraulic component testing, inspection, and documentation. Learned how quality standards are maintained.</p><span class="tag">QUALITY | HYDRAULIC</span></div>
-<div class="card"><h3>Sungwoo Hitech Hyundai</h3><p style="color:#10b981;font-size:13px;margin:6px 0">Quality Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed quality inspection, NCR documentation, and corrective support. Learned the quality process in the automotive industry.</p><span class="tag">QUALITY | AUTO | NCR</span></div>
-<div class="card"><h3>Key Learning</h3><p style="color:#10b981;font-size:13px;margin:6px 0">5 Industries | 5 Learnings</p><p style="color:#a3a3a3;line-height:1.7">Each company provided a different skill set. Chip board, PLC, Electrical, Logistics, and Quality - combined, they shaped my practical understanding.</p><span class="tag">PLC | ELECTRICAL | LOGISTICS | QUALITY</span></div>
+<div class="card"><h3>DNA Engineering</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">PLC Automation Intern | 3 Months</p><p style="color:#a3a3a3;line-height:1.7">Studied chip board manufacturing. Developed <b style="color:#fff">Embedded C programs</b>, PLC logic, and performed automation testing. Learned the complete process of building a chip board.</p><span class="tag">PLC | EMBEDDED C | CHIP BOARD</span></div>
+<div class="card"><h3>Schneider Electric</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">Electrical Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed preventive maintenance, electrical inspection, and fault documentation. Gained on-field experience with real electrical systems.</p><span class="tag">ELECTRICAL | MAINTENANCE</span></div>
+<div class="card"><h3>Flipkart</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">Logistics Intern | 40 Days</p><p style="color:#a3a3a3;line-height:1.7">Worked in logistics operations, inventory tracking, and order validation. Learned how the backend of a large e-commerce company operates.</p><span class="tag">LOGISTICS | INVENTORY</span></div>
+<div class="card"><h3>Wipro Infrastructure</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">Quality Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed hydraulic component testing, inspection, and documentation. Learned how quality standards are maintained.</p><span class="tag">QUALITY | HYDRAULIC</span></div>
+<div class="card"><h3>Sungwoo Hitech Hyundai</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">Quality Intern | 1 Month</p><p style="color:#a3a3a3;line-height:1.7">Performed quality inspection, NCR documentation, and corrective support. Learned the quality process in the automotive industry.</p><span class="tag">QUALITY | AUTO | NCR</span></div>
+<div class="card"><h3>Key Learning</h3><p style="color:#a3a3a3;font-size:13px;margin:6px 0">5 Industries | 5 Learnings</p><p style="color:#a3a3a3;line-height:1.7">Each company provided a different skill set. Chip board, PLC, Electrical, Logistics, and Quality - combined, they shaped my practical understanding.</p><span class="tag">PLC | ELECTRICAL | LOGISTICS | QUALITY</span></div>
 </div>
 <p style="margin-top:18px"><button class="btn" onclick="showPage('sports')">Next - Sports</button></p>
 </div>
 
 <div id="page-sports" class="page">
-<h2>Sports - <span>Hockey</span></h2>
+<h2>Sports - Hockey</h2>
 <div class="grid2">
 <div class="card"><h3>Hockey - State Player</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">State-level Hockey player. Received sports certification for Hockey. Discipline, teamwork, and composure under pressure - all learned through Hockey.</p><span class="tag">STATE PLAYER | HOCKEY</span></div>
 <div class="card"><h3>Team Captain</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">Led the team as Captain. Managed match strategy, team motivation, and decision-making. I apply the same leadership skills in development teams.</p><span class="tag">CAPTAIN | LEADERSHIP</span></div>
@@ -195,7 +181,7 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 </div>
 
 <div id="page-contact" class="page">
-<h2>Let's <span>Talk</span></h2><p style="color:#a3a3a3;margin-bottom:22px;line-height:1.6">I am open to fresher opportunities. Feel free to reach out.</p>
+<h2>Let's Talk</h2><p style="color:#a3a3a3;margin-bottom:22px;line-height:1.6">I am open to fresher opportunities. Feel free to reach out.</p>
 <div class="card" style="padding:26px">
 <h3 style="font-size:24px">Charukhan E. - Chennai</h3>
 <p style="color:#c9c9c9;line-height:2.1;margin:14px 0;font-size:16px">
@@ -212,20 +198,18 @@ footer{text-align:center;color:#777;padding:25px 0 20px;font-size:13px}
 </div>
 </div>
 <div class="viva">
-<h3>Viva La Vida 💜</h3>
+<h3>Viva La Vida</h3>
 <p><i>Live a long life</i></p>
 <p style="font-size:19px;color:#fff;font-weight:700;margin-top:14px">"Begin boldly, learn endlessly, and lift others as you rise."</p>
-<p style="font-size:13px;color:#d8b4fe;margin-top:10px">- Charukhan E. -</p>
+<p style="font-size:13px;color:#a3a3a3;margin-top:10px">- Charukhan E. -</p>
 </div>
 </div>
 
-<footer>© 2026 E CHARUKHAN | Chennai | Viva La Vida 💜</footer>
+<footer>© 2026 E CHARUKHAN | Chennai | Viva La Vida</footer>
 </div>
 
-<div id="mascot" onclick="mascotJump()"><div id="mascotBubble">Hi, I am Chibi Charukhan. Click me!</div><img id="mascotImg" src="chibi-walk.png" alt="Chibi Walking"></div>
-<div id="hockeyBall"></div>
 <button id="jarvisBtn" onclick="toggleJarvis()">JARVIS<br>●</button>
-<div id="jarvisBox"><header><b>J.A.R.V.I.S</b><br><small style="color:#bae6fd">Charukhan's Assistant | Online</small></header><div id="jarvisMsgs"><div class="msg">Hello. I am JARVIS. Ask me about skills, projects, internships, sports, or contact.</div></div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
+<div id="jarvisBox"><header><b>J.A.R.V.I.S</b><br><small style="color:#a3a3a3">Charukhan's Assistant | Online</small></header><div id="jarvisMsgs"><div class="msg">Hello. I am JARVIS. Ask me about skills, projects, internships, sports, or contact.</div></div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
 
 <script>
 function showPage(name){
@@ -234,48 +218,14 @@ function showPage(name){
   document.querySelectorAll('.top nav a').forEach(a=>a.classList.remove('active'));
   let l=document.getElementById('link-'+name); if(l) l.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-  const b=document.getElementById('mascotBubble');
-  const lines={home:"Hi, I am Chibi Charukhan.",about:"This is my About section.",skills:"These are my Skills.",achieve:"My Certificates and Achievements.",projects:"These are my Projects.",intern:"Internship Experience - 5 Companies.",sports:"Hockey Time. Watch the ball.",contact:"Open to opportunities. Contact me."};
-  b.innerText=lines[name]||lines.home;
-  checkSportsMode(name);
-}
-document.getElementById('mascot').addEventListener('mouseenter', function(){ this.style.animationPlayState='paused'; });
-document.getElementById('mascot').addEventListener('mouseleave', function(){ this.style.animationPlayState='running'; });
-function checkSportsMode(pageName){
-  const m=document.getElementById('mascot');
-  const ball=document.getElementById('hockeyBall');
-  if(pageName==='sports'){
-    m.classList.add('hockey');
-    ball.style.display='block';
-    let bx=0;
-    clearInterval(window.ballTimer);
-    window.ballTimer=setInterval(()=>{
-      bx+=8; if(bx>window.innerWidth) bx=0;
-      const mr=m.getBoundingClientRect();
-      ball.style.left=(mr.left+90+(bx%250))+'px';
-      ball.style.bottom=(18+Math.abs(Math.sin(bx/30)*18))+'px';
-    },30);
-  } else {
-    m.classList.remove('hockey');
-    ball.style.display='none';
-    clearInterval(window.ballTimer);
-  }
-}
-function mascotJump(){
-  const m=document.getElementById('mascot');
-  const b=document.getElementById('mascotBubble');
-  const talks=["Hello!","Welcome to my portfolio.","Open to opportunities.","Hockey Captain.","Python is my core strength.","Viva La Vida.","Goal!"];
-  b.innerText=talks[Math.floor(Math.random()*talks.length)];
-  m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump');
-  setTimeout(()=>m.classList.remove('jump'),750);
 }
 function toggleJarvis(){const b=document.getElementById('jarvisBox');b.style.display=b.style.display==='block'?'none':'block';}
 function askJarvis(){
   const inp=document.getElementById('jarvisText');const q=inp.value.toLowerCase().trim();if(!q)return;
   const box=document.getElementById('jarvisMsgs');
-  box.innerHTML+=`<div class="msg" style="background:#0c4a6e;text-align:right">You: ${inp.value}</div>`;
-  let ans="Charukhan is a B.E ECE graduate and Gen AI Developer from Chennai. 5 Projects and 5 Internships. Ask about skills, projects, internships, sports, or contact.";
-  if(q.includes('skill'))ans="Skills: Python, Embedded C, Generative AI, Prompt Engineering, AI/ML, NDVI, Streamlit, Raspberry Pi, PLC, GitHub.";
+  box.innerHTML+=`<div class="msg" style="background:#333;text-align:right">You: ${inp.value}</div>`;
+  let ans="Charukhan is a B.E ECE graduate and Gen AI Developer from Chennai. Skills: Python, Java, JavaScript, Embedded C, AI / ML, Gen AI, SQL / MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm.";
+  if(q.includes('skill'))ans="Skills: Python, Java, JavaScript, Embedded C, AI / ML, Gen AI, SQL / MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm.";
   else if(q.includes('project'))ans="Key Projects: EV Smart Charging, AI Agriculture, SIH Crop Health, Resume Screening, SkyCast, Library Management, Cab Booking.";
   else if(q.includes('intern'))ans="Internships: DNA Engineering (3 Months - Chip Board and Embedded C), Schneider Electric (1 Month), Flipkart (40 Days), Wipro Infrastructure (1 Month), Sungwoo Hitech Hyundai (1 Month).";
   else if(q.includes('sport')||q.includes('hockey'))ans="Hockey - State Player and Team Captain.";
