@@ -1,67 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Charukhan E - Gen AI Developer</title>
 <style>
+:root{
+--bg:#111110;--card:#1B1B19;--border:#2A2926;--text:#F2F1EC;--muted:#A8A59C;--accent:#34D399;--accent-text:#111110;--amber:#FBBF24;--amber-text:#111110;
+}
+[data-theme="light"]{
+--bg:#FAFAF7;--card:#FFFFFF;--border:#E5E3DC;--text:#1A1917;--muted:#6B6860;--accent:#047857;--accent-text:#FFFFFF;--amber:#B45309;--amber-text:#FFFFFF;
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#06181a;color:#e5e7eb}
+body{background:var(--bg);color:var(--text);transition:.3s}
 a{color:inherit;text-decoration:none}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(6,24,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid #134e4a}
-.logo{font-weight:900;font-size:22px;color:white;white-space:nowrap}
-.logo span{background:linear-gradient(90deg,#00e5ff,#00ffa3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:22px;font-size:14px;color:#a7f3d0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--border)}
+.logo{font-weight:900;font-size:21px;white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
 .nav-links a{cursor:pointer}
-.nav-links a:hover,.nav-links a.active{color:white}
-.hire-btn{background:linear-gradient(90deg,#00e5ff,#00ffa3);color:#022c22;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;border:none}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.hire-btn{background:var(--accent);color:var(--accent-text);padding:9px 16px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer;border:none}
 .main{max-width:900px;margin:auto;padding:100px 20px 40px}
 .page{display:none}
 .page.active{display:block}
-.title{text-align:center;font-size:38px;color:white;margin-bottom:26px}
-.title span{background:linear-gradient(90deg,#00e5ff,#00ffa3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.card{background:#0a2a2e;border:1px solid #134e4a;border-radius:16px;padding:24px;margin-bottom:18px}
-.card h3{color:white;font-size:18px}
-.card p{color:#99f6e4;line-height:1.8;font-size:14px;margin-top:8px}
-.card b{color:white}
+.hero{text-align:center;padding:10px 0 28px}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-text);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:.5px}
+.badge2{display:inline-block;background:var(--amber);color:var(--amber-text);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:900;margin-left:6px}
+.hero h1{font-size:44px;margin-top:16px;line-height:1.1}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);line-height:1.7;font-size:15px;margin-top:12px}
+.title{text-align:center;font-size:34px;margin-bottom:22px}
+.title span{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+.card h3{font-size:18px}
+.card p{color:var(--muted);line-height:1.8;font-size:14px;margin-top:8px}
+.card b{color:var(--text)}
 .stats{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-.stat{background:#062a2e;border:1px solid #0e7490;padding:12px 16px;border-radius:10px;min-width:110px}
-.stat b{color:#00e5ff;font-size:18px;display:block}
-.stat small{color:#99f6e4;font-size:11px}
-.skill-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.skill{background:#0a2a2e;border:1px solid #134e4a;border-radius:14px;padding:22px 10px;text-align:center}
-.circle{width:64px;height:64px;border:2px solid #00e5ff;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:26px}
-.skill p{color:white;font-weight:bold;margin-top:12px;font-size:14px}
-.skill small{color:#99f6e4;font-size:12px}
-.proj{background:#0a2a2e;border:1px solid #134e4a;border-radius:16px;overflow:hidden;margin-bottom:18px}
-.proj-img{height:210px;background:linear-gradient(135deg,#0891b2,#059669);display:flex;align-items:center;justify-content:center;font-size:60px}
+.stat{background:var(--bg);border:1px solid var(--border);padding:12px 16px;border-radius:10px;min-width:110px}
+.stat b{color:var(--accent);font-size:18px;display:block}
+.stat small{color:var(--muted);font-size:11px}
+.hire-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.hire-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.hire-card h4{font-size:15px}
+.hire-card p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
+.tag{display:inline-block;background:var(--accent);color:var(--accent-text);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:900;margin:8px 5px 0 0}
+.tag-amber{display:inline-block;background:var(--amber);color:var(--amber-text);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:900;margin:8px 5px 0 0}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.skill{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 10px;text-align:center}
+.circle{width:60px;height:60px;border:2px solid var(--accent);border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:24px}
+.skill p{color:var(--text);font-weight:900;margin-top:10px;font-size:14px}
+.skill small{color:var(--muted);font-size:12px}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.proj-img{height:180px;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900}
 .proj-body{padding:20px}
-.proj-body h3{color:white}
-.proj-body p{color:#99f6e4;font-size:14px;line-height:1.7;margin-top:8px}
-.tag{display:inline-block;background:#134e4a;color:#ccfbf1;padding:5px 10px;border-radius:6px;font-size:11px;margin:8px 5px 0 0}
-.btn{display:inline-block;background:linear-gradient(90deg,#00e5ff,#00ffa3);color:#022c22;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:14px}
-.btn-outline{display:inline-block;border:1px solid #00e5ff;color:#a7f3d0;padding:9px 14px;border-radius:20px;font-size:13px;margin-top:10px}
-.timeline{border-left:2px solid #134e4a;margin-left:10px;padding-left:20px}
-.t-item{position:relative;background:#0a2a2e;border:1px solid #134e4a;border-radius:14px;padding:18px;margin-bottom:16px}
-.t-item:before{content:"";width:12px;height:12px;background:#00ffa3;border-radius:50%;position:absolute;left:-27px;top:22px}
-.t-item small{color:#00e5ff;font-weight:bold}
-.input{width:100%;background:#0a2a2e;border:1px solid #134e4a;color:white;padding:13px;border-radius:10px;margin-top:6px;margin-bottom:12px;outline:none}
-label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
+.proj-body h3{font-size:17px}
+.proj-body p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:8px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:10px 16px;border-radius:20px;font-weight:900;font-size:13px;margin-top:14px}
+.btn-outline{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:9px 14px;border-radius:20px;font-size:13px;font-weight:900;margin-top:10px}
+.timeline{border-left:2px solid var(--border);margin-left:10px;padding-left:20px}
+.t-item{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.t-item:before{content:"";width:12px;height:12px;background:var(--accent);border-radius:50%;position:absolute;left:-27px;top:22px}
+.t-item small{color:var(--accent);font-weight:900}
+.input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;margin-top:6px;margin-bottom:12px;outline:none}
+label{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.5px}
 .contact-row{display:flex;gap:10px}
-.contact-row a{flex:1;text-align:center;background:#0a2a2e;border:1px solid #134e4a;padding:12px;border-radius:10px;font-size:13px;font-weight:bold}
-.contact-row a.green{color:#4ade80}
-.contact-row a.blue{color:#38bdf8}
-.ai-btn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#00ffa3);border:none;font-size:24px;cursor:pointer;z-index:200;box-shadow:0 0 20px rgba(0,229,255,.6)}
-.ai-box{position:fixed;right:18px;bottom:86px;width:300px;max-width:calc(100vw - 36px);background:#0a2a2e;border:1px solid #00e5ff;border-radius:16px;padding:16px;display:none;z-index:200}
+.contact-row a{flex:1;text-align:center;background:var(--card);border:1px solid var(--border);padding:12px;border-radius:10px;font-size:13px;font-weight:900}
+.ai-btn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-text);border:none;font-size:24px;cursor:pointer;z-index:200}
+.ai-box{position:fixed;right:18px;bottom:86px;width:300px;max-width:calc(100vw - 36px);background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:16px;display:none;z-index:200}
 .ai-box.open{display:block}
-.ai-msg{background:#134e4a;padding:10px;border-radius:10px;font-size:13px;line-height:1.6;color:#e5e7eb;margin-bottom:8px}
-.ai-msg.me{background:#059669;color:white;text-align:right}
+.ai-msg{background:var(--bg);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;line-height:1.6;color:var(--text);margin-bottom:8px}
+.ai-msg.me{background:var(--accent);color:var(--accent-text);text-align:right}
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:#0a2a2e;border:1px solid #134e4a;border-radius:12px;padding:14px}
-.mini h4{color:white;font-size:14px}
-.mini p{color:#99f6e4;font-size:12px;line-height:1.6;margin-top:6px}
-.mini a{color:#5eead4;font-size:12px;font-weight:bold}
-@media(max-width:600px){.nav-links{display:none}.skill-grid{grid-template-columns:1fr 1fr}.mini-grid{grid-template-columns:1fr}.title{font-size:30px}}
+.mini{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.mini h4{font-size:14px}
+.mini p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px}
+.mini a{color:var(--accent);font-size:12px;font-weight:900}
+@media(max-width:600px){.nav-links{display:none}.skill-grid{grid-template-columns:1fr 1fr}.hire-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr}.hero h1{font-size:34px}.title{font-size:28px}}
 </style>
 </head>
 <body>
@@ -72,42 +89,60 @@ label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
 <a onclick="showPage('about',this)" class="active">About</a>
 <a onclick="showPage('skills',this)">Skills</a>
 <a onclick="showPage('projects',this)">Projects</a>
-<a onclick="showPage('experience',this)">Experience</a>
+<a onclick="showPage('intern',this)">Intern Exposure</a>
 </div>
+<div class="nav-right">
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
 <button class="hire-btn" onclick="showPage('contact')">Hire Me</button>
+</div>
 </div>
 
 <div class="main">
 
+<!-- ABOUT / HERO -->
 <div id="about" class="page active">
-<h1 class="title">About <span>Me</span></h1>
+<div class="hero">
+<span class="badge">FRESHER • READY TO JOIN IMMEDIATELY</span>
+<span class="badge2">GEN AI DEVELOPER</span>
+<h1>Charukhan E<br><span>Build AI. Not Just Learn AI.</span></h1>
+<p>I don't have 5 years experience. I have <b style="color:var(--text)">5 Intern Exposures + 18 Projects</b>.<br>Give me a task, I will build it in 24 hrs.</p>
+</div>
+
 <div class="card">
 <h3>Professional Summary</h3>
-<p>Results-driven <b>Gen AI Developer</b> with hands-on experience building <b>AI Chatbots, RAG Systems, LLM Apps</b> using Python. Proficient in Generative AI, Prompt Engineering and building real AI-powered products.</p>
+<p>Results-driven <b>Fresher & Gen AI Developer</b> from Chennai. I build <b>AI Chatbots, RAG Systems, LLM Apps</b> using Python. I learn by building real products, not just watching tutorials.</p>
 <div class="stats">
-<div class="stat"><b>8.6 / 10</b><small>CGPA</small></div>
-<div class="stat"><b>Top Paper</b><small>RATSTEm-2026</small></div>
-<div class="stat"><b>5</b><small>Internships</small></div>
-</div>
-</div>
-<div class="card">
-<h3>B.E. Electronics and Communication Engineering</h3>
-<p><b>Loyola Institute of Technology | 2022 - 2026</b><br>Currently pursuing B.E. ECE with consistent academic excellence and strong AI / Software skills. CGPA 8.6 / 10.</p>
-</div>
-<div class="card">
-<h3>What I Build as a Gen AI Developer</h3>
-<p>
-- <b>AI Chatbots:</b> WhatsApp Chatbots, Website Chatbots, Customer Support Bots<br>
-- <b>RAG Systems:</b> Chat with your PDF / Docs - AI answers only from your data<br>
-- <b>LLM Apps:</b> Apps using OpenAI, Gemini, Prompt Engineering<br>
-- <b>AI Tools:</b> Role Matcher, Smart Agriculture AI, Crop Disease Detection<br>
-- <b>AI Automation:</b> Automating repetitive business tasks with AI + Python
-</p>
-<p style="margin-top:10px">I studied <b>AI: Concepts and Techniques - NPTEL, IISc Bangalore</b> and separately I studied <b>AI / ML</b> on my own by building projects. I don't just learn theory - I build.</p>
-<p style="margin-top:10px"><b>Languages:</b> Tamil, English | <b>Location:</b> Chennai, Tamil Nadu, India</p>
+<div class="stat"><b>8.6 / 10</b><small>CGPA - B.E ECE</small></div>
+<div class="stat"><b>18+</b><small>Projects Built</small></div>
+<div class="stat"><b>5</b><small>Intern Exposures</small></div>
 </div>
 </div>
 
+<div class="card">
+<h3>🎓 What I Studied</h3>
+<p><b>B.E. Electronics and Communication Engineering</b><br>Loyola Institute of Technology | 2022 - 2026 | CGPA 8.6 / 10<br><br>
+<b>AI: Concepts and Techniques</b> - NPTEL, IISc Bangalore (2025)<br>
+<b>AI / ML</b> - Self Learning by Building Projects<br>
+<b>Certified Generative AI</b> - TechPanda<br>
+<b>Zoho Creator</b> - Young Creators Program (2025)<br>
+<b>GenAI Workshop</b> - Object Automation / IBM Partner (2023)</p>
+</div>
+
+<h1 class="title" style="font-size:26px;margin-top:10px">Hire Me <span>For What?</span></h1>
+<div class="hire-grid">
+<div class="hire-card"><h4>💬 AI Chatbot</h4><p>WhatsApp / Website chatbot that answers 24/7 for your customers.</p><span class="tag">LLM</span><span class="tag-amber">FOR BUSINESS</span></div>
+<div class="hire-card"><h4>📄 RAG App</h4><p>Chat with your PDF / Docs. AI answers only from your data, no hallucination.</p><span class="tag">RAG</span><span class="tag-amber">FOR BUSINESS</span></div>
+<div class="hire-card"><h4>⚙️ Python Automation</h4><p>Automate repetitive work - Excel, reports, data entry with AI + Python.</p><span class="tag">PYTHON</span><span class="tag-amber">FOR BUSINESS</span></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>🚀 Ready To Showcase My Skill</h3>
+<p>I am ready to showcase my skill in <b>live interview / task</b>. Give me a problem statement, I will build a working demo. That is my confidence as a fresher.</p>
+<p style="margin-top:8px"><b>Languages:</b> Tamil, English | <b>Location:</b> Chennai, Tamil Nadu, India</p>
+</div>
+</div>
+
+<!-- SKILLS -->
 <div id="skills" class="page">
 <h1 class="title">Technical <span>Skills</span></h1>
 <div class="skill-grid">
@@ -121,17 +156,19 @@ label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
 <div class="skill"><div class="circle">🔧</div><p>Git / GitHub</p><small>Version Control</small></div>
 <div class="skill"><div class="circle">⚡</div><p>IoT / Embedded C</p><small>EV / Smart Projects</small></div>
 </div>
-<div class="card" style="margin-top:18px"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ Zoho Creator - Young Creators Program (2025)<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)</p></div>
+<div class="card" style="margin-top:16px"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ Zoho Creator - Young Creators Program (2025)<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)</p></div>
 </div>
 
+<!-- PROJECTS -->
 <div id="projects" class="page">
 <h1 class="title">Featured <span>Projects</span></h1>
 <div class="proj"><div class="proj-img">🤖</div><div class="proj-body"><h3>AI-Integrated Platform for Smart Agriculture</h3><p>Complete platform for farmers. Predicts crop yield, detects leaf disease from photo, NDVI analysis, e-marketplace for farmers.</p><span class="tag">PYTHON</span><span class="tag">STREAMLIT</span><span class="tag">AI / ML</span><br><a class="btn" href="https://github.com/Charukhan23" target="_blank">View Code →</a></div></div>
 <div class="proj"><div class="proj-img">⚡</div><div class="proj-body"><h3>Smart Charging System for EVs Using Wireless Power Transfer</h3><p>Final Year Project. Wireless EV charging - when car is parked, it starts charging automatically. Real-time dashboard. Presented at International Conference RATSTEm-2026.</p><span class="tag">IOT</span><span class="tag">EMBEDDED C</span><span class="tag">PYTHON</span></div></div>
 <div class="proj"><div class="proj-img">🌾</div><div class="proj-body"><h3>AI-Powered Crop Health Monitoring - SIH</h3><p>Built for Smart India Hackathon. Multispectral imaging + Cloud analytics, early warnings about pest & soil risk.</p><span class="tag">AI</span><span class="tag">CLOUD</span><span class="tag">DATA ANALYTICS</span></div></div>
 <div class="proj"><div class="proj-img">💬</div><div class="proj-body"><h3>Smart Role Matcher + AI Chatbot & RAG Assistant</h3><p>Role Recommendation using CGPA + Skills. Plus RAG chatbot that answers from your PDF / Docs only.</p><span class="tag">PYTHON</span><span class="tag">LLM</span><span class="tag">RAG</span></div></div>
-<h1 class="title" style="font-size:26px;margin-top:30px">Python <span>Projects</span></h1>
-<p style="text-align:center;color:#99f6e4;font-size:13px;margin-bottom:16px">Biggest Python projects from TechPanda - OOP, Abstraction, Functions</p>
+
+<h1 class="title" style="font-size:26px;margin-top:26px">Python <span>Projects</span></h1>
+<p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px">Biggest Python projects from TechPanda - OOP, Abstraction, Functions</p>
 <div class="mini-grid">
 <div class="mini"><h4>Library Management</h4><p>Library Management System in Python using inheritance.</p><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
 <div class="mini"><h4>Cab Booking Fare Management</h4><p>Build step by step, test every function in Python.</p><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
@@ -150,21 +187,25 @@ label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
 </div>
 </div>
 
-<div id="experience" class="page">
-<h1 class="title">Work <span>Experience</span></h1>
+<!-- INTERN EXPOSURE -->
+<div id="intern" class="page">
+<h1 class="title">Intern <span>Exposure</span></h1>
+<p style="text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px">I am a <b style="color:var(--text)">Fresher</b>. I don't claim work experience.<br>But I have real exposure in 5 companies - I saw how real teams work.</p>
 <div class="timeline">
-<div class="t-item"><small>PLC AUTOMATION</small><h3 style="margin-top:6px">DNA Engineering - PLC Automation</h3><p>Developed PLC logic, I/O mapping, automation testing. Learned how automation works in real factory.</p></div>
-<div class="t-item"><small>ELECTRICAL</small><h3 style="margin-top:6px">Schneider Electric</h3><p>Preventive maintenance, electrical inspection, fault documentation. Safety & systematic working.</p></div>
-<div class="t-item"><small>LOGISTICS</small><h3 style="margin-top:6px">Flipkart</h3><p>Logistics operations, inventory tracking, order validation. Fast working & correct data.</p></div>
-<div class="t-item"><small>TESTING</small><h3 style="margin-top:6px">Wipro Infrastructure</h3><p>Hydraulic component testing, inspection, documentation. What quality really means.</p></div>
-<div class="t-item"><small>QUALITY - HYUNDAI</small><h3 style="margin-top:6px">Sungwoo Hitech (Hyundai)</h3><p>Quality inspection, NCR documentation, corrective support. How Hyundai maintains quality.</p></div>
+<div class="t-item"><small>PLC AUTOMATION • INTERN EXPOSURE - 1</small><h3 style="margin-top:6px">DNA Engineering - PLC Automation</h3><p>Developed PLC logic, I/O mapping, automation testing. Learned how automation works in real factory.</p></div>
+<div class="t-item"><small>ELECTRICAL • INTERN EXPOSURE - 2</small><h3 style="margin-top:6px">Schneider Electric</h3><p>Preventive maintenance, electrical inspection, fault documentation. Safety & systematic working.</p></div>
+<div class="t-item"><small>LOGISTICS • INTERN EXPOSURE - 3</small><h3 style="margin-top:6px">Flipkart</h3><p>Logistics operations, inventory tracking, order validation. Fast working & correct data.</p></div>
+<div class="t-item"><small>TESTING • INTERN EXPOSURE - 4</small><h3 style="margin-top:6px">Wipro Infrastructure</h3><p>Hydraulic component testing, inspection, documentation. What quality really means.</p></div>
+<div class="t-item"><small>QUALITY - HYUNDAI • INTERN EXPOSURE - 5</small><h3 style="margin-top:6px">Sungwoo Hitech (Hyundai)</h3><p>Quality inspection, NCR documentation, corrective support. How Hyundai maintains quality.</p></div>
 </div>
+<div class="card"><h3>💡 What Intern Exposure Taught Me</h3><p>How to work in a team, follow process, document correctly, meet deadlines, and maintain quality. This is what makes me different from only-certificate freshers.</p></div>
 </div>
 
+<!-- CONTACT -->
 <div id="contact" class="page">
 <h1 class="title">Get In <span>Touch</span></h1>
 <div class="card"><p><b>EMAIL ME</b><br>charukhancharukh@gmail.com</p><p style="margin-top:10px"><b>CALL ME</b><br>+91 82207 87480</p><p style="margin-top:10px"><b>LOCATION</b><br>Chennai, Tamil Nadu</p></div>
-<div class="contact-row"><a class="green" href="https://wa.me/918220787480" target="_blank">💬 WhatsApp</a><a class="blue" href="tel:+918220787480">📞 Quick Call</a></div>
+<div class="contact-row"><a href="https://wa.me/918220787480" target="_blank">💬 WhatsApp</a><a href="tel:+918220787480">📞 Quick Call</a></div>
 <div class="card" style="margin-top:16px">
 <label>YOUR NAME *</label><input class="input" placeholder="Charukhan E">
 <label>YOUR EMAIL *</label><input class="input" placeholder="charukhancharukh@gmail.com">
@@ -172,17 +213,17 @@ label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
 <label>MESSAGE *</label><textarea class="input" rows="4" placeholder="Hi Charukhan, let's build something amazing together..."></textarea>
 <a class="btn" style="width:100%;text-align:center" href="mailto:charukhancharukh@gmail.com">Send Message</a>
 </div>
-<p style="text-align:center;color:#64748b;font-size:12px;margin-top:20px">© 2026 Charukhan E - Gen AI Developer | Chennai</p>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px">© 2026 Charukhan E - Gen AI Developer | Chennai</p>
 </div>
 
 </div>
 
 <button class="ai-btn" onclick="toggleAI()">💬</button>
 <div class="ai-box" id="aiBox">
-<h3 style="color:white">Charukhan E's Assistant</h3><small style="color:#00e5ff">● AI ONLINE</small>
-<div class="ai-msg" style="margin-top:12px">Hello! I am Charukhan E's virtual assistant. Ask me anything about his skills, experience or projects.</div>
+<h3>Charukhan E's Assistant</h3><small style="color:var(--accent)">● AI ONLINE</small>
+<div class="ai-msg" style="margin-top:12px">Hello! I am Charukhan E's virtual assistant. Ask me anything about his skills, intern exposure or projects.</div>
 <div class="ai-msg me">What is Charukhan E's stack?</div>
-<div class="ai-msg">Charukhan E is a Gen AI Developer:<br>• Frontend: Python, Java, JavaScript<br>• Gen AI: LLM, RAG, Prompt Engineering, AI Chatbots<br>• Tools: Streamlit, Git, GitHub</div>
+<div class="ai-msg">Charukhan E is a Fresher Gen AI Developer:<br>• Frontend: Python, Java, JavaScript<br>• Gen AI: LLM, RAG, Prompt Engineering, AI Chatbots<br>• Ready to showcase skill in live task</div>
 <input class="input" placeholder="Message Charukhan E's assistant..." onkeydown="if(event.key==='Enter'){this.value='';alert('Demo assistant - Connect your AI API to make it live!')}">
 </div>
 
@@ -195,6 +236,13 @@ if(el) el.classList.add('active');
 window.scrollTo(0,0);
 }
 function toggleAI(){document.getElementById('aiBox').classList.toggle('open')}
+function toggleTheme(){
+let html=document.documentElement;
+let cur=html.getAttribute('data-theme');
+let next=cur==='dark'?'light':'dark';
+html.setAttribute('data-theme',next);
+document.getElementById('themeBtn').innerText=next==='dark'?'☀️':'🌙';
+}
 </script>
 </body>
 </html>
