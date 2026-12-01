@@ -6,216 +6,195 @@
 <title>Charukhan E - Gen AI Developer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0713;color:white}
-.menu-btn{position:fixed;top:16px;left:16px;z-index:100;background:#7c3aed;color:white;padding:12px 15px;border-radius:12px;cursor:pointer;font-size:22px}
-.sidebar{width:290px;background:#12081f;color:white;height:100vh;position:fixed;left:-290px;top:0;transition:0.3s;padding:22px;z-index:99;overflow-y:auto;border-right:2px solid #7c3aed}
-.sidebar.open{left:0}
-.sidebar img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #a855f7;display:block;margin:18px auto 10px}
-.sidebar h2{text-align:center;font-size:21px}
-.sidebar p{text-align:center;color:#c4b5fd;font-size:12px;margin:8px 0 20px;line-height:1.5}
-.sidebar a{display:block;color:white;text-decoration:none;padding:13px 14px;border-radius:10px;margin:7px 0;background:#1e1233;font-size:14px;cursor:pointer;border:1px solid #2e1a52}
-.sidebar a:hover,.sidebar a.active{background:#7c3aed;color:white}
-.hire{background:#a855f7 !important;color:white !important;font-weight:bold;text-align:center}
-.main{max-width:780px;margin:auto;padding:70px 20px 30px;min-height:100vh;text-align:center}
+body{background:#06181a;color:#e5e7eb}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(6,24,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid #134e4a}
+.logo{font-weight:900;font-size:22px;color:white;white-space:nowrap}
+.logo span{background:linear-gradient(90deg,#00e5ff,#00ffa3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:22px;font-size:14px;color:#a7f3d0}
+.nav-links a{cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:white}
+.hire-btn{background:linear-gradient(90deg,#00e5ff,#00ffa3);color:#022c22;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;border:none}
+.main{max-width:900px;margin:auto;padding:100px 20px 40px}
 .page{display:none}
 .page.active{display:block}
-.welcome{background:#7c3aed;color:white;padding:8px 16px;border-radius:20px;display:inline-block;font-size:12px;font-weight:bold;letter-spacing:1px}
-.home-name{font-size:46px;line-height:1.1;margin-top:14px;color:white}
-.home-role{font-size:19px;color:#c084fc;margin-top:8px;font-weight:bold}
-.home-pic{width:240px;height:240px;border-radius:50%;object-fit:cover;border:5px solid #7c3aed;margin:22px auto;display:block;box-shadow:0 0 30px rgba(168,85,247,0.6)}
-.about-box{background:#171126;border:1px solid #3b2170;border-top:4px solid #a855f7;border-radius:16px;padding:22px;margin-top:10px;text-align:left}
-.about-box h2{font-size:20px;color:white;margin-bottom:12px}
-.about-box p{line-height:1.8;color:#d1d5db;font-size:14px;margin-top:8px}
-.about-box b{color:white}
-.left{text-align:left}
-.left h2{font-size:26px;color:white;border-left:6px solid #a855f7;padding-left:10px;margin-bottom:16px;text-align:left}
-.section-title{font-size:19px;color:#c084fc;margin:26px 0 8px;font-weight:bold}
-.card{background:#171126;border:1px solid #2e1a52;border-radius:14px;padding:18px;margin:12px 0;text-align:left}
-.card h3{font-size:16px;color:white}
-.card p{color:#d1d5db;line-height:1.7;margin-top:6px;font-size:14px}
+.title{text-align:center;font-size:38px;color:white;margin-bottom:26px}
+.title span{background:linear-gradient(90deg,#00e5ff,#00ffa3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card{background:#0a2a2e;border:1px solid #134e4a;border-radius:16px;padding:24px;margin-bottom:18px}
+.card h3{color:white;font-size:18px}
+.card p{color:#99f6e4;line-height:1.8;font-size:14px;margin-top:8px}
 .card b{color:white}
-.card small{background:#a855f7;color:white;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}
-.tag{display:inline-block;background:#2e1a52;color:#e9d5ff;border:1px solid #7c3aed;padding:7px 12px;border-radius:20px;margin:5px 5px 0 0;font-size:13px;font-weight:bold}
-.btn{display:inline-block;background:#a855f7;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:14px}
-.btn-black{display:inline-block;background:white;color:#111;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:14px}
-.btn-outline{display:inline-block;background:transparent;color:#c084fc;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px;border:1px solid #a855f7;font-size:13px}
-.click-hint{background:#2e1a52;color:#e9d5ff;padding:10px 12px;border-radius:8px;font-size:13px;margin-top:8px;text-align:center;font-weight:bold}
-.detail{display:none;margin-top:12px;background:#0b0713;border:1px dashed #a855f7;padding:14px;border-radius:10px;font-size:14px;line-height:1.7;color:#d1d5db}
-.detail.open{display:block}
-.hint{margin-top:18px;color:#9ca3af;font-size:13px}
+.stats{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.stat{background:#062a2e;border:1px solid #0e7490;padding:12px 16px;border-radius:10px;min-width:110px}
+.stat b{color:#00e5ff;font-size:18px;display:block}
+.stat small{color:#99f6e4;font-size:11px}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.skill{background:#0a2a2e;border:1px solid #134e4a;border-radius:14px;padding:22px 10px;text-align:center}
+.circle{width:64px;height:64px;border:2px solid #00e5ff;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:26px}
+.skill p{color:white;font-weight:bold;margin-top:12px;font-size:14px}
+.skill small{color:#99f6e4;font-size:12px}
+.proj{background:#0a2a2e;border:1px solid #134e4a;border-radius:16px;overflow:hidden;margin-bottom:18px}
+.proj-img{height:210px;background:linear-gradient(135deg,#0891b2,#059669);display:flex;align-items:center;justify-content:center;font-size:60px}
+.proj-body{padding:20px}
+.proj-body h3{color:white}
+.proj-body p{color:#99f6e4;font-size:14px;line-height:1.7;margin-top:8px}
+.tag{display:inline-block;background:#134e4a;color:#ccfbf1;padding:5px 10px;border-radius:6px;font-size:11px;margin:8px 5px 0 0}
+.btn{display:inline-block;background:linear-gradient(90deg,#00e5ff,#00ffa3);color:#022c22;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:14px}
+.btn-outline{display:inline-block;border:1px solid #00e5ff;color:#a7f3d0;padding:9px 14px;border-radius:20px;font-size:13px;margin-top:10px}
+.timeline{border-left:2px solid #134e4a;margin-left:10px;padding-left:20px}
+.t-item{position:relative;background:#0a2a2e;border:1px solid #134e4a;border-radius:14px;padding:18px;margin-bottom:16px}
+.t-item:before{content:"";width:12px;height:12px;background:#00ffa3;border-radius:50%;position:absolute;left:-27px;top:22px}
+.t-item small{color:#00e5ff;font-weight:bold}
+.input{width:100%;background:#0a2a2e;border:1px solid #134e4a;color:white;padding:13px;border-radius:10px;margin-top:6px;margin-bottom:12px;outline:none}
+label{font-size:12px;color:#99f6e4;font-weight:bold;letter-spacing:.5px}
+.contact-row{display:flex;gap:10px}
+.contact-row a{flex:1;text-align:center;background:#0a2a2e;border:1px solid #134e4a;padding:12px;border-radius:10px;font-size:13px;font-weight:bold}
+.contact-row a.green{color:#4ade80}
+.contact-row a.blue{color:#38bdf8}
+.ai-btn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#00ffa3);border:none;font-size:24px;cursor:pointer;z-index:200;box-shadow:0 0 20px rgba(0,229,255,.6)}
+.ai-box{position:fixed;right:18px;bottom:86px;width:300px;max-width:calc(100vw - 36px);background:#0a2a2e;border:1px solid #00e5ff;border-radius:16px;padding:16px;display:none;z-index:200}
+.ai-box.open{display:block}
+.ai-msg{background:#134e4a;padding:10px;border-radius:10px;font-size:13px;line-height:1.6;color:#e5e7eb;margin-bottom:8px}
+.ai-msg.me{background:#059669;color:white;text-align:right}
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:#171126;border:1px solid #2e1a52;border-radius:12px;padding:14px;text-align:left}
-.mini h4{font-size:14px;color:white;line-height:1.4}
-.mini p{font-size:12px;color:#d1d5db;line-height:1.6;margin-top:6px}
-.mini a{color:#c084fc;font-size:12px;font-weight:bold;text-decoration:none;display:inline-block;margin-top:8px}
-.mini span{display:inline-block;background:#2e1a52;color:#e9d5ff;font-size:11px;padding:4px 8px;border-radius:20px;margin-top:8px}
-@media(max-width:600px){.mini-grid{grid-template-columns:1fr}}
+.mini{background:#0a2a2e;border:1px solid #134e4a;border-radius:12px;padding:14px}
+.mini h4{color:white;font-size:14px}
+.mini p{color:#99f6e4;font-size:12px;line-height:1.6;margin-top:6px}
+.mini a{color:#5eead4;font-size:12px;font-weight:bold}
+@media(max-width:600px){.nav-links{display:none}.skill-grid{grid-template-columns:1fr 1fr}.mini-grid{grid-template-columns:1fr}.title{font-size:30px}}
 </style>
 </head>
 <body>
 
-<div class="menu-btn" onclick="toggle()">☰</div>
-
-<div class="sidebar" id="side">
-<img src="photo.jpg" alt="Charukhan">
-<h2>CHARUKHAN E</h2>
-<p>✨ Gen AI Developer<br>Python | LLM | RAG | Chatbots<br>📍 Chennai, India</p>
-<a onclick="showPage('home',this)" class="active">🏠 Home</a>
-<a onclick="showPage('about',this)">👤 About Me</a>
-<a onclick="showPage('projects',this)">🚀 Projects</a>
-<a onclick="showPage('internship',this)">💼 Internships</a>
-<a onclick="showPage('skills',this)">💻 Skills</a>
-<a onclick="showPage('contact',this)">📩 Contact</a>
-<a onclick="showPage('contact',this)" class="hire">⭐ HIRE ME</a>
+<div class="nav">
+<div class="logo">Charukhan E<span>.</span></div>
+<div class="nav-links">
+<a onclick="showPage('about',this)" class="active">About</a>
+<a onclick="showPage('skills',this)">Skills</a>
+<a onclick="showPage('projects',this)">Projects</a>
+<a onclick="showPage('experience',this)">Experience</a>
+</div>
+<button class="hire-btn" onclick="showPage('contact')">Hire Me</button>
 </div>
 
 <div class="main">
 
-<div id="home" class="page active">
-<span class="welcome">✦ WELCOME TO MY PAGE ✦</span>
-<h1 class="home-name">CHARUKHAN E</h1>
-<p class="home-role">🚀 Gen AI Developer</p>
-<img src="photo.jpg" class="home-pic" alt="Charukhan">
-<div class="about-box">
-<h2>👤 About Me - In Short</h2>
-<p>Hello, I am <b>Charukhan E</b> from Chennai, Tamil Nadu. I am a B.E. Electronics and Communication Engineering graduate (2026) from <b>Loyola Institute of Technology</b>, with <b>CGPA 8.6 / 10</b>.</p>
-<p>I am a <b>Gen AI Developer</b> focused on building real AI products - <b>AI Chatbots, RAG Systems, LLM Apps, and AI Automation</b> using Python.</p>
-<p>I have built an <b>AI Platform for Smart Agriculture</b>, a <b>Smart India Hackathon Project on Crop Health Monitoring</b>, and my Final Year Project on <b>Wireless Charging for Electric Vehicles</b>, which was presented at an International Conference.</p>
-<p>I have completed <b>5 industry internships</b> across Automation, Electrical, Logistics and Quality. My goal is to work as a Gen AI / Software Developer building AI-powered products.</p>
-<p><b>👉 Click the menu on the top left to view my Projects, Internships, Skills and Contact.</b></p>
-</div>
-<p class="hint">☰ Click the menu - All sections open one by one</p>
-</div>
-
-<div id="about" class="page">
-<div class="left">
-<h2>👤 About Me</h2>
+<div id="about" class="page active">
+<h1 class="title">About <span>Me</span></h1>
 <div class="card">
-<p>I am <b>Charukhan E</b>, a Gen AI Developer from Chennai. My journey started in Electronics and Communication Engineering, but my passion moved towards Software and Artificial Intelligence.</p>
-<p style="margin-top:10px">I learned Python, Java, JavaScript, then I moved deep into Generative AI. I studied <b>AI: Concepts and Techniques - NPTEL, IISc Bangalore</b> and separately I studied <b>AI / ML</b> on my own by building projects.</p>
-<p style="margin-top:10px"><b>🤖 What I Build as a Gen AI Developer:</b><br>
-- <b>AI Chatbots:</b> WhatsApp Chatbots, Website Chatbots, Customer Support Bots that answer 24/7<br>
-- <b>RAG Systems:</b> Chat with your PDF / Docs / Excel - AI answers only from your data<br>
-- <b>LLM Apps:</b> Apps using OpenAI, Gemini, Prompt Engineering, LangChain concepts<br>
-- <b>AI Tools:</b> Role Matcher, Content Generator, Smart Agriculture AI, Crop Disease Detection<br>
-- <b>AI Automation:</b> Automating repetitive business tasks with AI + Python</p>
-<p style="margin-top:10px">I don't just learn theory. I build. Every concept I learn, I convert it into a working project - a chatbot, a tool, or a dashboard. That is how I learned Gen AI.</p>
-<p style="margin-top:10px">I have worked in real companies during internships, and I have seen how factories work, how logistics works, and how quality is maintained. That real experience makes me different from others who only have certificates.</p>
-<p style="margin-top:10px"><b>🎓 Education:</b><br>B.E. ECE - Loyola Institute of Technology - CGPA 8.6 / 10 - 2022 to 2026<br>HSC - JMJ Matriculation Higher Secondary School - 76.8% - 2022<br>SSLC - Sri Sankara Vidyalaya - 81.8% - 2020</p>
-<p style="margin-top:10px"><b>💡 What I Believe:</b> Learn by building. Build AI that solves real problems. Never stop learning.</p>
-<p style="margin-top:10px"><b>🗣️ Languages:</b> Tamil, English | <b>📍 Location:</b> Chennai, Tamil Nadu, India</p>
+<h3>Professional Summary</h3>
+<p>Results-driven <b>Gen AI Developer</b> with hands-on experience building <b>AI Chatbots, RAG Systems, LLM Apps</b> using Python. Proficient in Generative AI, Prompt Engineering and building real AI-powered products.</p>
+<div class="stats">
+<div class="stat"><b>8.6 / 10</b><small>CGPA</small></div>
+<div class="stat"><b>Top Paper</b><small>RATSTEm-2026</small></div>
+<div class="stat"><b>5</b><small>Internships</small></div>
 </div>
 </div>
+<div class="card">
+<h3>B.E. Electronics and Communication Engineering</h3>
+<p><b>Loyola Institute of Technology | 2022 - 2026</b><br>Currently pursuing B.E. ECE with consistent academic excellence and strong AI / Software skills. CGPA 8.6 / 10.</p>
 </div>
-
-<div id="projects" class="page">
-<div class="left">
-<h2>🚀 My Projects</h2>
-<p style="color:#d1d5db;font-size:14px;line-height:1.7">My projects are divided into 3 categories - Gen AI Projects, College Projects, and Python Projects. Click on GitHub to view the code.</p>
-<a href="https://github.com/Charukhan23" target="_blank" class="btn-outline">🔗 View All Projects on GitHub - github.com/Charukhan23</a>
-
-<div class="section-title">🤖 Gen AI Projects</div>
-<div class="card"><small>⭐ GEN AI</small><h3 style="margin-top:8px">Smart Role Matcher</h3><p>A Python based Role Recommendation System. It matches a student profile using CGPA and skills and suggests the most suitable job roles.</p><p><b>🛠️ Technologies:</b> Python, Skills Matching, CGPA Logic</p><a href="https://github.com/Charukhan23" target="_blank" class="btn-outline">View on GitHub →</a></div>
-<div class="card"><small>🤖 AI CHATBOT / RAG</small><h3 style="margin-top:8px">AI Chatbot & RAG Assistant</h3><p>An AI chatbot that can answer questions from documents. User uploads PDF / Text, AI reads it and answers using RAG - Retrieval Augmented Generation. No hallucination, only from your data.</p><p><b>🛠️ Technologies:</b> Python, LLM, RAG, Prompt Engineering</p></div>
-
-<div class="section-title">🎓 College Projects</div>
-<div class="card"><small>⭐ FINAL YEAR PROJECT</small><h3 style="margin-top:8px">Smart Charging System for EVs Using Wireless Power Transfer</h3><p>This is my final year project. The problem is simple: EV charging has issues with wires, waiting time and parking. My solution is wireless charging. When a car is parked, it starts charging automatically. It also supports charging while travelling.</p><p>I built a real-time web dashboard to monitor charging data, battery level, parking mode and travel mode. This project was selected and I <b>presented a paper at the International Conference RATSTEm-2026</b>.</p><p><b>🛠️ Technologies:</b> Embedded C, Python, IoT, Wireless Power Transfer, Real-Time Monitoring</p></div>
-<div class="card"><small>🤖 AI / PYTHON / STREAMLIT</small><h3 style="margin-top:8px">AI-Integrated Platform for Smart Agriculture</h3><p>A complete platform for farmers. It predicts crop yield for the season. If a farmer uploads a leaf photo, it detects leaf disease. It uses NDVI-based analysis to check if the plant is healthy. It also includes an e-marketplace module where farmers can sell directly.</p><p><b>🛠️ Technologies:</b> Python, Streamlit, AI / ML, NDVI</p><p><b>🎯 Impact:</b> My aim was to bring technology to farmers in a simple and useful way.</p></div>
-<div class="card"><small>🏆 SMART INDIA HACKATHON - SIH</small><h3 style="margin-top:8px">AI-Powered Crop Health Monitoring</h3><p>A project built for Smart India Hackathon. Instead of a normal camera, it uses multispectral / hyperspectral imaging to scan crops. The data goes to a cloud-based analytics pipeline, which gives early warnings about pest risk and soil risk.</p><p><b>🛠️ Technologies:</b> AI, Cloud, Data Analytics, Imaging</p><p><b>📚 Learning:</b> I learned to work in a team and build under time pressure in a hackathon.</p></div>
-<div class="card"><small>💡 EMBEDDED / PLC</small><h3 style="margin-top:8px">Modern Touch-Sensor RGB LED Smart Table</h3><p>A smart table that changes light when you touch it. I designed control firmware with PLC-based touch sensor input and RGB LED logic for interactive lighting response.</p><p><b>🛠️ Technologies:</b> PLC, Embedded, Touch Sensor, RGB LED</p></div>
-<div class="card"><small>🏠 IOT / RASPBERRY PI</small><h3 style="margin-top:8px">Smart Home Lighting Automation</h3><p>Home lighting that turns off automatically when no one is in the room, and turns on when someone enters. It uses sensor-based triggers and remote monitoring through a mini network.</p><p><b>🛠️ Technologies:</b> Raspberry Pi, IoT, Sensors</p></div>
-
-<div class="section-title">🐍 Python Projects - Biggest Projects - From GitHub</div>
-<p style="color:#d1d5db;font-size:13px;line-height:1.7;margin-bottom:12px">These are my biggest Python projects I built during my TechPanda Generative AI course to master OOP, Functions, Abstraction and Data Structures. All code is on my GitHub profile: github.com/Charukhan23</p>
-<div class="mini-grid">
-<div class="mini"><h4>Library Management</h4><p>I built a Library Management System in Python using inheritance.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Cab Booking Fare Management System</h4><p>Build the application step by step, test every function in Python.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway Abstraction</h4><p>I built a payment system in Python using abstraction.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Payment_Gateway_Abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway MiniTask</h4><p>I built a mini payment gateway in Python using classes.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Payment_Gateway_MiniTask" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Online Shopping Cart</h4><p>A Python-based online shopping cart module designed to handle customers and orders.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Online-shopping-cart" target="_blank">View Code →</a></div>
-<div class="mini"><h4>SPOTIFY-PLAYLIST</h4><p>A Python based application that integrates with the Spotify Web API to automate playlists.</p><span>Python</span><br><a href="https://github.com/Charukhan23/SPOTIFY-PLAYLIST" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Class Bank Account</h4><p>Using Class in Python code I created a bank account, withdrawal, balance check.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Class_Bank_account" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Notification System using Abstraction</h4><p>I built a notification system in Python using abstraction.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Notification_system_using_abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>ATM PIN SIMULATION</h4><p>Simulation of ATM pin and proceed 3 attempts, if more than 3 attempts it blocks.</p><span>Python</span><br><a href="https://github.com/Charukhan23/ATM_PIN_SIMULATION" target="_blank">View Code →</a></div>
-<div class="mini"><h4>EB BILL CALCULATOR</h4><p>Calculating EB Bill like tariff, subsidy and offers.</p><span>Python</span><br><a href="https://github.com/Charukhan23/EB_BILL_CALCULATOR" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Blood Donation Details Rules</h4><p>Blood donation details and what are the rules should be followed.</p><span>Python</span><br><a href="https://github.com/Charukhan23/blood_donation_details_rules" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Friendly Food Order Management</h4><p>Collecting customer details, handling strings, working with orders.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Friendly-food-order-management-system" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Calculate Employee Bonus</h4><p>Calculating employees bonus based on rating and salary.</p><span>Python</span><br><a href="https://github.com/Charukhan23/calculate_employee_bonus" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Guessing Secret Numbers</h4><p>A Python code used to find the guessing number game.</p><span>Python</span><br><a href="https://github.com/Charukhan23/Guessing_Secret_numbers" target="_blank">View Code →</a></div>
-</div>
-
-</div>
-</div>
-
-<div id="internship" class="page">
-<div class="left">
-<h2>💼 Internships</h2>
-<p class="click-hint">👇 Click one internship to see full details</p>
-<div class="card" onclick="openDetail('d1')" style="cursor:pointer">
-<small>⚙️ PLC AUTOMATION - 1</small>
-<h3 style="margin-top:8px">DNA Engineering - PLC Automation ▼ Click to See Details</h3>
-<div id="d1" class="detail"><b>🏢 What is DNA Engineering?</b><br>A chip board manufacturing company. It works on factory automation, where machines work automatically.<br><br><b>✅ What I Did:</b><br>- Developed PLC logic for machine operations<br>- Did I/O mapping - mapping sensors, motors and inputs<br>- Did automation testing - checked if machines work correctly<br><br><b>🎓 What I Learned:</b> How automation works in a real factory, and how PLC is used in real life, not just theory.</div>
-</div>
-<div class="card" onclick="openDetail('d2')" style="cursor:pointer">
-<small>⚡ ELECTRICAL - 2</small>
-<h3 style="margin-top:8px">Schneider Electric ▼ Click to See Details</h3>
-<div id="d2" class="detail"><b>🏢 What is Schneider Electric?</b><br>A world-famous electrical company. It manufactures switches, breakers and electrical systems.<br><br><b>✅ What I Did:</b><br>- Preventive maintenance - checking systems before a problem occurs<br>- Electrical inspection - checking wiring and panels for safety<br>- Fault documentation - recording faults and how they were fixed<br><br><b>🎓 What I Learned:</b> Safety, documentation, and working in a systematic way.</div>
-</div>
-<div class="card" onclick="openDetail('d3')" style="cursor:pointer">
-<small>📦 LOGISTICS - 3</small>
-<h3 style="margin-top:8px">Flipkart ▼ Click to See Details</h3>
-<div id="d3" class="detail"><b>🏢 What is Flipkart?</b><br>One of India's largest e-commerce companies. Lakhs of orders are processed every day.<br><br><b>✅ What I Did:</b><br>- Worked in logistics operations - tracking orders from source to destination<br>- Inventory tracking - checking stock availability<br>- Order validation - verifying orders and addresses<br><br><b>🎓 What I Learned:</b> How to work fast, maintain correct data in a system, and deliver on time for customers.</div>
-</div>
-<div class="card" onclick="openDetail('d4')" style="cursor:pointer">
-<small>🔧 TESTING - 4</small>
-<h3 style="margin-top:8px">Wipro Infrastructure ▼ Click to See Details</h3>
-<div id="d4" class="detail"><b>🏢 What is Wipro Infrastructure?</b><br>A division that works on hydraulic components and heavy machinery parts.<br><br><b>✅ What I Did:</b><br>- Hydraulic component testing - testing pressure and leakage<br>- Inspection - checking if parts meet correct measurements<br>- Documentation - writing test results as reports<br><br><b>🎓 What I Learned:</b> What quality really means, and how one small mistake can create a big problem.</div>
-</div>
-<div class="card" onclick="openDetail('d5')" style="cursor:pointer">
-<small>🚗 QUALITY - HYUNDAI - 5</small>
-<h3 style="margin-top:8px">Sungwoo Hitech (Hyundai) ▼ Click to See Details</h3>
-<div id="d5" class="detail"><b>🏢 What is Sungwoo Hitech?</b><br>A company that supplies parts for Hyundai cars, mainly car body parts.<br><br><b>✅ What I Did:</b><br>- Quality inspection - checking car parts for defects<br>- NCR documentation - Non-Conformance Report, recording defects<br>- Corrective support - helping the team fix defects<br><br><b>🎓 What I Learned:</b> How a large company like Hyundai maintains quality, discipline and process. This was very useful for my career.</div>
-</div>
+<div class="card">
+<h3>What I Build as a Gen AI Developer</h3>
+<p>
+- <b>AI Chatbots:</b> WhatsApp Chatbots, Website Chatbots, Customer Support Bots<br>
+- <b>RAG Systems:</b> Chat with your PDF / Docs - AI answers only from your data<br>
+- <b>LLM Apps:</b> Apps using OpenAI, Gemini, Prompt Engineering<br>
+- <b>AI Tools:</b> Role Matcher, Smart Agriculture AI, Crop Disease Detection<br>
+- <b>AI Automation:</b> Automating repetitive business tasks with AI + Python
+</p>
+<p style="margin-top:10px">I studied <b>AI: Concepts and Techniques - NPTEL, IISc Bangalore</b> and separately I studied <b>AI / ML</b> on my own by building projects. I don't just learn theory - I build.</p>
+<p style="margin-top:10px"><b>Languages:</b> Tamil, English | <b>Location:</b> Chennai, Tamil Nadu, India</p>
 </div>
 </div>
 
 <div id="skills" class="page">
-<div class="left">
-<h2>💻 Skills</h2>
-<div class="card"><p><b>💻 Programming Languages:</b></p><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">Embedded C</span><p style="margin-top:14px"><b>🤖 AI / GenAI:</b></p><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">AI Chatbots</span><span class="tag">AI / ML</span><span class="tag">AI: Concepts and Techniques - NPTEL, IISc</span><span class="tag">Certified GenAI - TechPanda</span><p style="margin-top:14px"><b>🛠️ Tools:</b></p><span class="tag">PyCharm</span><span class="tag">Streamlit</span><span class="tag">VS Code</span><span class="tag">MATLAB</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Zoho Creator</span></div>
-<div class="card"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ Zoho Creator Student Training - Young Creators Program (2025)<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)<br>✅ Placement Aptitude Training 40 hrs - AptrikZ (2025)</p><p style="margin-top:8px"><b>🌟 Achievements:</b> Paper at RATSTEm-2026 International Conference, Smart India Hackathon Participant, 5 Industry Internships Completed</p></div>
+<h1 class="title">Technical <span>Skills</span></h1>
+<div class="skill-grid">
+<div class="skill"><div class="circle">🐍</div><p>Python</p><small>Gen AI / AI Tools</small></div>
+<div class="skill"><div class="circle">🤖</div><p>Generative AI</p><small>LLM / RAG / Chatbots</small></div>
+<div class="skill"><div class="circle">✨</div><p>Prompt Engineering</p><small>OpenAI / Gemini</small></div>
+<div class="skill"><div class="circle">☕</div><p>Java</p><small>OOP / Core</small></div>
+<div class="skill"><div class="circle">🟨</div><p>JavaScript</p><small>Web / Frontend</small></div>
+<div class="skill"><div class="circle">🧠</div><p>AI / ML</p><small>Self Learning by Building</small></div>
+<div class="skill"><div class="circle">📊</div><p>Streamlit</p><small>AI Dashboards</small></div>
+<div class="skill"><div class="circle">🔧</div><p>Git / GitHub</p><small>Version Control</small></div>
+<div class="skill"><div class="circle">⚡</div><p>IoT / Embedded C</p><small>EV / Smart Projects</small></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ Zoho Creator - Young Creators Program (2025)<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)</p></div>
+</div>
+
+<div id="projects" class="page">
+<h1 class="title">Featured <span>Projects</span></h1>
+<div class="proj"><div class="proj-img">🤖</div><div class="proj-body"><h3>AI-Integrated Platform for Smart Agriculture</h3><p>Complete platform for farmers. Predicts crop yield, detects leaf disease from photo, NDVI analysis, e-marketplace for farmers.</p><span class="tag">PYTHON</span><span class="tag">STREAMLIT</span><span class="tag">AI / ML</span><br><a class="btn" href="https://github.com/Charukhan23" target="_blank">View Code →</a></div></div>
+<div class="proj"><div class="proj-img">⚡</div><div class="proj-body"><h3>Smart Charging System for EVs Using Wireless Power Transfer</h3><p>Final Year Project. Wireless EV charging - when car is parked, it starts charging automatically. Real-time dashboard. Presented at International Conference RATSTEm-2026.</p><span class="tag">IOT</span><span class="tag">EMBEDDED C</span><span class="tag">PYTHON</span></div></div>
+<div class="proj"><div class="proj-img">🌾</div><div class="proj-body"><h3>AI-Powered Crop Health Monitoring - SIH</h3><p>Built for Smart India Hackathon. Multispectral imaging + Cloud analytics, early warnings about pest & soil risk.</p><span class="tag">AI</span><span class="tag">CLOUD</span><span class="tag">DATA ANALYTICS</span></div></div>
+<div class="proj"><div class="proj-img">💬</div><div class="proj-body"><h3>Smart Role Matcher + AI Chatbot & RAG Assistant</h3><p>Role Recommendation using CGPA + Skills. Plus RAG chatbot that answers from your PDF / Docs only.</p><span class="tag">PYTHON</span><span class="tag">LLM</span><span class="tag">RAG</span></div></div>
+<h1 class="title" style="font-size:26px;margin-top:30px">Python <span>Projects</span></h1>
+<p style="text-align:center;color:#99f6e4;font-size:13px;margin-bottom:16px">Biggest Python projects from TechPanda - OOP, Abstraction, Functions</p>
+<div class="mini-grid">
+<div class="mini"><h4>Library Management</h4><p>Library Management System in Python using inheritance.</p><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Cab Booking Fare Management</h4><p>Build step by step, test every function in Python.</p><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Payment Gateway Abstraction</h4><p>Payment system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Payment_Gateway_Abstraction" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Payment Gateway MiniTask</h4><p>Mini payment gateway in Python using classes.</p><a href="https://github.com/Charukhan23/Payment_Gateway_MiniTask" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Online Shopping Cart</h4><p>Online shopping cart module for customers and orders.</p><a href="https://github.com/Charukhan23/Online-shopping-cart" target="_blank">View Code →</a></div>
+<div class="mini"><h4>SPOTIFY-PLAYLIST</h4><p>Integrates with Spotify Web API to automate playlists.</p><a href="https://github.com/Charukhan23/SPOTIFY-PLAYLIST" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Class Bank Account</h4><p>Bank account, withdrawal, balance check using Class.</p><a href="https://github.com/Charukhan23/Class_Bank_account" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Notification System</h4><p>Notification system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Notification_system_using_abstraction" target="_blank">View Code →</a></div>
+<div class="mini"><h4>ATM PIN SIMULATION</h4><p>3 attempts, if more than 3 it blocks.</p><a href="https://github.com/Charukhan23/ATM_PIN_SIMULATION" target="_blank">View Code →</a></div>
+<div class="mini"><h4>EB BILL CALCULATOR</h4><p>Calculating EB Bill like tariff, subsidy and offers.</p><a href="https://github.com/Charukhan23/EB_BILL_CALCULATOR" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Blood Donation Rules</h4><p>Blood donation details and rules to follow.</p><a href="https://github.com/Charukhan23/blood_donation_details_rules" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Food Order Management</h4><p>Customer details, strings, working with orders.</p><a href="https://github.com/Charukhan23/Friendly-food-order-management-system" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Calculate Employee Bonus</h4><p>Bonus based on rating and salary.</p><a href="https://github.com/Charukhan23/calculate_employee_bonus" target="_blank">View Code →</a></div>
+<div class="mini"><h4>Guessing Secret Numbers</h4><p>Guessing number game in Python.</p><a href="https://github.com/Charukhan23/Guessing_Secret_numbers" target="_blank">View Code →</a></div>
+</div>
+</div>
+
+<div id="experience" class="page">
+<h1 class="title">Work <span>Experience</span></h1>
+<div class="timeline">
+<div class="t-item"><small>PLC AUTOMATION</small><h3 style="margin-top:6px">DNA Engineering - PLC Automation</h3><p>Developed PLC logic, I/O mapping, automation testing. Learned how automation works in real factory.</p></div>
+<div class="t-item"><small>ELECTRICAL</small><h3 style="margin-top:6px">Schneider Electric</h3><p>Preventive maintenance, electrical inspection, fault documentation. Safety & systematic working.</p></div>
+<div class="t-item"><small>LOGISTICS</small><h3 style="margin-top:6px">Flipkart</h3><p>Logistics operations, inventory tracking, order validation. Fast working & correct data.</p></div>
+<div class="t-item"><small>TESTING</small><h3 style="margin-top:6px">Wipro Infrastructure</h3><p>Hydraulic component testing, inspection, documentation. What quality really means.</p></div>
+<div class="t-item"><small>QUALITY - HYUNDAI</small><h3 style="margin-top:6px">Sungwoo Hitech (Hyundai)</h3><p>Quality inspection, NCR documentation, corrective support. How Hyundai maintains quality.</p></div>
 </div>
 </div>
 
 <div id="contact" class="page">
-<div class="left">
-<h2>📩 Contact - Hire Me</h2>
-<div class="card" style="background:#1e1233;color:white;text-align:center;border:1px solid #7c3aed">
-<h3 style="color:white;font-size:20px">🚀 Open to Software / GenAI Roles</h3>
-<p style="color:#e9d5ff;margin-top:10px">📧 Email: charukhancharukh@gmail.com<br>📞 Phone: 8220787480<br>🔗 LinkedIn: linkedin.com/in/charukhan-e-16372b307<br>💻 GitHub: github.com/Charukhan23<br>📍 Location: Chennai, Tamil Nadu, India</p>
-<a href="mailto:charukhancharukh@gmail.com" class="btn">📧 Send Email</a><br>
-<a href="https://www.linkedin.com/in/charukhan-e-16372b307/" class="btn-black">🔗 LinkedIn Profile</a><br>
-<a href="https://github.com/Charukhan23" target="_blank" class="btn">💻 GitHub Profile</a>
+<h1 class="title">Get In <span>Touch</span></h1>
+<div class="card"><p><b>EMAIL ME</b><br>charukhancharukh@gmail.com</p><p style="margin-top:10px"><b>CALL ME</b><br>+91 82207 87480</p><p style="margin-top:10px"><b>LOCATION</b><br>Chennai, Tamil Nadu</p></div>
+<div class="contact-row"><a class="green" href="https://wa.me/918220787480" target="_blank">💬 WhatsApp</a><a class="blue" href="tel:+918220787480">📞 Quick Call</a></div>
+<div class="card" style="margin-top:16px">
+<label>YOUR NAME *</label><input class="input" placeholder="Charukhan E">
+<label>YOUR EMAIL *</label><input class="input" placeholder="charukhancharukh@gmail.com">
+<label>SUBJECT</label><input class="input" placeholder="Project Inquiry - Charukhan E">
+<label>MESSAGE *</label><textarea class="input" rows="4" placeholder="Hi Charukhan, let's build something amazing together..."></textarea>
+<a class="btn" style="width:100%;text-align:center" href="mailto:charukhancharukh@gmail.com">Send Message</a>
 </div>
-</div>
+<p style="text-align:center;color:#64748b;font-size:12px;margin-top:20px">© 2026 Charukhan E - Gen AI Developer | Chennai</p>
 </div>
 
-<p style="text-align:center;color:#6b7280;font-size:12px;margin-top:20px">© 2026 Charukhan E - Chennai</p>
+</div>
+
+<button class="ai-btn" onclick="toggleAI()">💬</button>
+<div class="ai-box" id="aiBox">
+<h3 style="color:white">Charukhan E's Assistant</h3><small style="color:#00e5ff">● AI ONLINE</small>
+<div class="ai-msg" style="margin-top:12px">Hello! I am Charukhan E's virtual assistant. Ask me anything about his skills, experience or projects.</div>
+<div class="ai-msg me">What is Charukhan E's stack?</div>
+<div class="ai-msg">Charukhan E is a Gen AI Developer:<br>• Frontend: Python, Java, JavaScript<br>• Gen AI: LLM, RAG, Prompt Engineering, AI Chatbots<br>• Tools: Streamlit, Git, GitHub</div>
+<input class="input" placeholder="Message Charukhan E's assistant..." onkeydown="if(event.key==='Enter'){this.value='';alert('Demo assistant - Connect your AI API to make it live!')}">
 </div>
 
 <script>
-function toggle(){document.getElementById('side').classList.toggle('open')}
 function showPage(id,el){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
 if(el) el.classList.add('active');
-document.getElementById('side').classList.remove('open');
 window.scrollTo(0,0);
 }
-function openDetail(id){
-document.getElementById(id).classList.toggle('open');
-}
+function toggleAI(){document.getElementById('aiBox').classList.toggle('open')}
 </script>
 </body>
 </html>
