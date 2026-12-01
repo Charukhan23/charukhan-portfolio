@@ -1,247 +1,196 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charukhan E - Gen AI Developer</title>
+<title>Charukhan E. | Fresher - Python & AI</title>
 <style>
-:root{
---bg:#111110;--card:#1B1B19;--border:#2A2926;--text:#F2F1EC;--muted:#A8A59C;--accent:#34D399;--accent-text:#111110;--amber:#FBBF24;--amber-text:#111110;
-}
-[data-theme="light"]{
---bg:#FAFAF7;--card:#FFFFFF;--border:#E5E3DC;--text:#1A1917;--muted:#6B6860;--accent:#047857;--accent-text:#FFFFFF;--amber:#B45309;--amber-text:#FFFFFF;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--text);transition:.3s}
-a{color:inherit;text-decoration:none}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--border)}
-.logo{font-weight:900;font-size:21px;white-space:nowrap}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
-.nav-links a{cursor:pointer}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-right{display:flex;gap:10px;align-items:center}
-.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
-.hire-btn{background:var(--accent);color:var(--accent-text);padding:9px 16px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer;border:none}
-.main{max-width:900px;margin:auto;padding:100px 20px 40px}
-.page{display:none}
-.page.active{display:block}
-.hero{text-align:center;padding:10px 0 28px}
-.badge{display:inline-block;background:var(--accent);color:var(--accent-text);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:.5px}
-.badge2{display:inline-block;background:var(--amber);color:var(--amber-text);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:900;margin-left:6px}
-.hero h1{font-size:44px;margin-top:16px;line-height:1.1}
-.hero h1 span{color:var(--accent)}
-.hero p{color:var(--muted);line-height:1.7;font-size:15px;margin-top:12px}
-.title{text-align:center;font-size:34px;margin-bottom:22px}
-.title span{color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
-.card h3{font-size:18px}
-.card p{color:var(--muted);line-height:1.8;font-size:14px;margin-top:8px}
-.card b{color:var(--text)}
-.stats{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-.stat{background:var(--bg);border:1px solid var(--border);padding:12px 16px;border-radius:10px;min-width:110px}
-.stat b{color:var(--accent);font-size:18px;display:block}
-.stat small{color:var(--muted);font-size:11px}
-.hire-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.hire-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
-.hire-card h4{font-size:15px}
-.hire-card p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
-.tag{display:inline-block;background:var(--accent);color:var(--accent-text);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:900;margin:8px 5px 0 0}
-.tag-amber{display:inline-block;background:var(--amber);color:var(--amber-text);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:900;margin:8px 5px 0 0}
-.skill-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.skill{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 10px;text-align:center}
-.circle{width:60px;height:60px;border:2px solid var(--accent);border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:24px}
-.skill p{color:var(--text);font-weight:900;margin-top:10px;font-size:14px}
-.skill small{color:var(--muted);font-size:12px}
-.proj{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px}
-.proj-img{height:180px;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900}
-.proj-body{padding:20px}
-.proj-body h3{font-size:17px}
-.proj-body p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:8px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:10px 16px;border-radius:20px;font-weight:900;font-size:13px;margin-top:14px}
-.btn-outline{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:9px 14px;border-radius:20px;font-size:13px;font-weight:900;margin-top:10px}
-.timeline{border-left:2px solid var(--border);margin-left:10px;padding-left:20px}
-.t-item{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
-.t-item:before{content:"";width:12px;height:12px;background:var(--accent);border-radius:50%;position:absolute;left:-27px;top:22px}
-.t-item small{color:var(--accent);font-weight:900}
-.input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:13px;border-radius:10px;margin-top:6px;margin-bottom:12px;outline:none}
-label{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.5px}
-.contact-row{display:flex;gap:10px}
-.contact-row a{flex:1;text-align:center;background:var(--card);border:1px solid var(--border);padding:12px;border-radius:10px;font-size:13px;font-weight:900}
-.ai-btn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-text);border:none;font-size:24px;cursor:pointer;z-index:200}
-.ai-box{position:fixed;right:18px;bottom:86px;width:300px;max-width:calc(100vw - 36px);background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:16px;display:none;z-index:200}
-.ai-box.open{display:block}
-.ai-msg{background:var(--bg);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;line-height:1.6;color:var(--text);margin-bottom:8px}
-.ai-msg.me{background:var(--accent);color:var(--accent-text);text-align:right}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
-.mini h4{font-size:14px}
-.mini p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px}
-.mini a{color:var(--accent);font-size:12px;font-weight:900}
-@media(max-width:600px){.nav-links{display:none}.skill-grid{grid-template-columns:1fr 1fr}.hire-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr}.hero h1{font-size:34px}.title{font-size:28px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#111110;color:#fff;overflow-x:hidden}
+a{color:#10b981;text-decoration:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(17,17,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2a2a28;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+.logo{font-weight:800;font-size:20px}.logo span{color:#10b981}
+.top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:#d4d4d4}.top nav a:hover{color:#10b981}
+.btn{background:#10b981;color:#111!important;padding:9px 16px;border-radius:999px;font-weight:700}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+section{padding:85px 0 20px}
+/* HERO - Left Photo / Right Text */
+.hero{display:flex;gap:45px;align-items:center;padding-top:140px}
+.hero-photo{flex:0 0 360px}
+.hero-photo img{width:100%;height:440px;object-fit:cover;object-position:top;border-radius:22px;border:3px solid #10b981;box-shadow:0 0 0 6px #1b1b19,0 20px 50px rgba(0,0,0,.6)}
+.hero-photo p{text-align:center;margin-top:10px;color:#a3a3a3;font-size:13px}
+.hero-text h1{font-size:52px;line-height:1.05}.hero-text h1 span{color:#10b981}
+.badge{display:inline-block;background:#1b1b19;border:1px solid #10b981;color:#10b981;padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:1px;font-weight:800;margin:14px 0}
+.hero-text p{color:#c9c9c9;line-height:1.7;max-width:560px;margin:10px 0 20px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}.pills span{background:#1b1b19;border:1px solid #2e2e2c;padding:7px 12px;border-radius:999px;font-size:13px}
+.hero-btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}.hero-btns a{padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px}.ghost{border:1px solid #3a3a38;color:#fff!important}
+/* SECTION TITLE */
+h2{font-size:32px;margin-bottom:8px}h2 span{color:#10b981}.sub{color:#a3a3a3;margin-bottom:26px;line-height:1.6}
+.card{background:#1b1b19;border:1px solid #2b2b29;border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.tag{display:inline-block;background:#0f2e25;color:#34d399;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:12px}
+.dot{width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block;margin-right:8px}
+/* PROJECTS - Module Style */
+.proj-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 16px}
+.proj-head h3{font-size:22px}.proj-head p{color:#a3a3a3;font-size:13px}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.main-card{background:#1b1b19;border:1px solid #2b2b29;border-radius:18px;padding:22px;min-height:165px}
+.main-card h4{font-size:20px;margin:10px 0 8px}.main-card p{color:#a3a3a3;font-size:14px;line-height:1.6}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+.mini-card{background:#1b1b19;border:1px solid #2b2b29;border-radius:16px;padding:16px;min-height:115px}
+.mini-card h4{font-size:15px;margin:8px 0 6px}.mini-card p{color:#a3a3a3;font-size:12.5px;line-height:1.5}
+/* SKILLS */
+.skill-box{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:14px}.bar{background:#262624;height:8px;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#10b981;border-radius:99px}
+/* ANIME MASCOT */
+#mascot{position:fixed;right:18px;bottom:92px;z-index:60;text-align:center;transition:.3s}
+#mascot img{width:118px;height:118px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #10b981;background:#1b1b19;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#mascotBubble{background:#fff;color:#111;padding:9px 12px;border-radius:14px;font-size:13px;font-weight:700;max-width:190px;margin:0 auto 8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* JARVIS */
+#jarvisBtn{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;border:3px solid #38bdf8;background:radial-gradient(circle,#bae6fd 0%,#0ea5e9 35%,#0369a1 70%,#082f49 100%);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 0 25px #38bdf8,0 0 50px rgba(56,189,248,.5);font-size:11px}
+#jarvisBox{position:fixed;right:20px;bottom:95px;width:320px;max-width:calc(100vw - 40px);background:#151514;border:1px solid #38bdf8;border-radius:18px;z-index:70;display:none;overflow:hidden}
+#jarvisBox header{background:#0c4a6e;padding:14px;display:flex;gap:10px;align-items:center}
+#jarvisBox header b{font-size:15px}#jarvisBox header small{color:#bae6fd;display:block}
+#jarvisMsgs{padding:14px;height:260px;overflow:auto;font-size:13.5px;line-height:1.6;color:#e5e5e5}
+.msg{background:#262624;padding:10px 12px;border-radius:12px;margin-bottom:10px}
+#jarvisInput{display:flex;border-top:1px solid #2e2e2c}#jarvisInput input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:13px}#jarvisInput button{background:#38bdf8;border:0;padding:0 16px;font-weight:800;cursor:pointer}
+footer{text-align:center;color:#777;padding:30px 0 110px;font-size:13px}
+@media(max-width:850px){.hero{flex-direction:column;text-align:center}.hero-photo{flex:none;width:100%;max-width:360px}.hero-text h1{font-size:38px}.grid2,.grid3,.main-grid{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr 1fr}.top nav{display:none}#mascot{bottom:95px}#mascot img{width:88px;height:88px}}
 </style>
 </head>
 <body>
 
-<div class="nav">
-<div class="logo">Charukhan E<span>.</span></div>
-<div class="nav-links">
-<a onclick="showPage('about',this)" class="active">About</a>
-<a onclick="showPage('skills',this)">Skills</a>
-<a onclick="showPage('projects',this)">Projects</a>
-<a onclick="showPage('intern',this)">Intern Exposure</a>
-</div>
-<div class="nav-right">
-<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
-<button class="hire-btn" onclick="showPage('contact')">Hire Me</button>
-</div>
-</div>
+<div class="top"><div class="logo">CHARUKHAN<span>.</span></div><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#intern">Intern Exposure</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Hire Me</a></div>
 
-<div class="main">
+<div class="wrap">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-photo">
+    <img src="profile.jpg" alt="Charukhan E.">
+    <p>📍 Chennai, Tamil Nadu • Open to Work</p>
+  </div>
+  <div class="hero-text">
+    <span class="badge">● FRESHER • OPEN TO OPPORTUNITIES</span>
+    <h1>Hi, I'm<br><span>Charukhan E.</span></h1>
+    <p><b>Python Developer | Generative AI Learner</b><br>I build clean, working projects in Python. Not just theory - I learn by building. From Library Management to Resume Screening, I love turning ideas into real working apps.</p>
+    <div class="pills"><span>🐍 Python</span><span>🤖 Generative AI</span><span>🧠 AI / ML</span><span>🌐 HTML / CSS / JS</span><span>🗄️ MySQL</span></div>
+    <div class="hero-btns"><a class="btn" href="#projects">View My Projects ↓</a><a class="ghost" href="#contact">Contact Me</a></div>
+  </div>
+</section>
 
-<!-- ABOUT / HERO -->
-<div id="about" class="page active">
-<div class="hero">
-<span class="badge">FRESHER • READY TO JOIN IMMEDIATELY</span>
-<span class="badge2">GEN AI DEVELOPER</span>
-<h1>Charukhan E<br><span>Build AI. Not Just Learn AI.</span></h1>
-<p>I don't have 5 years experience. I have <b style="color:var(--text)">5 Intern Exposures + 18 Projects</b>.<br>Give me a task, I will build it in 24 hrs.</p>
-</div>
-
-<div class="card">
-<h3>Professional Summary</h3>
-<p>Results-driven <b>Fresher & Gen AI Developer</b> from Chennai. I build <b>AI Chatbots, RAG Systems, LLM Apps</b> using Python. I learn by building real products, not just watching tutorials.</p>
-<div class="stats">
-<div class="stat"><b>8.6 / 10</b><small>CGPA - B.E ECE</small></div>
-<div class="stat"><b>18+</b><small>Projects Built</small></div>
-<div class="stat"><b>5</b><small>Intern Exposures</small></div>
-</div>
-</div>
-
-<div class="card">
-<h3>🎓 What I Studied</h3>
-<p><b>B.E. Electronics and Communication Engineering</b><br>Loyola Institute of Technology | 2022 - 2026 | CGPA 8.6 / 10<br><br>
-<b>AI: Concepts and Techniques</b> - NPTEL, IISc Bangalore (2025)<br>
-<b>AI / ML</b> - Self Learning by Building Projects<br>
-<b>Certified Generative AI</b> - TechPanda<br>
-<b>Zoho Creator</b> - Young Creators Program (2025)<br>
-<b>GenAI Workshop</b> - Object Automation / IBM Partner (2023)</p>
-</div>
-
-<h1 class="title" style="font-size:26px;margin-top:10px">Hire Me <span>For What?</span></h1>
-<div class="hire-grid">
-<div class="hire-card"><h4>💬 AI Chatbot</h4><p>WhatsApp / Website chatbot that answers 24/7 for your customers.</p><span class="tag">LLM</span><span class="tag-amber">FOR BUSINESS</span></div>
-<div class="hire-card"><h4>📄 RAG App</h4><p>Chat with your PDF / Docs. AI answers only from your data, no hallucination.</p><span class="tag">RAG</span><span class="tag-amber">FOR BUSINESS</span></div>
-<div class="hire-card"><h4>⚙️ Python Automation</h4><p>Automate repetitive work - Excel, reports, data entry with AI + Python.</p><span class="tag">PYTHON</span><span class="tag-amber">FOR BUSINESS</span></div>
-</div>
-
-<div class="card" style="margin-top:16px">
-<h3>🚀 Ready To Showcase My Skill</h3>
-<p>I am ready to showcase my skill in <b>live interview / task</b>. Give me a problem statement, I will build a working demo. That is my confidence as a fresher.</p>
-<p style="margin-top:8px"><b>Languages:</b> Tamil, English | <b>Location:</b> Chennai, Tamil Nadu, India</p>
-</div>
-</div>
+<!-- ABOUT -->
+<section id="about"><h2>About <span>Me</span></h2><p class="sub">Chibi Charukhan is watching - click About, Skills, Projects to see his dress change!</p>
+<div class="grid2">
+<div class="card"><h3><span class="dot"></span>My Story</h3><p style="color:#c9c9c9;line-height:1.7;margin-top:12px">I'm Charukhan from Chennai. I finished my degree and joined <b>TechPanda - 6 Months Generative AI Course</b> to become a strong Python Developer. I don't just watch tutorials - I build every project myself and push it to GitHub.</p><p style="color:#c9c9c9;line-height:1.7;margin-top:10px">My goal is simple: Get a fresher job where I can learn fast, build real products, and grow as a developer.</p></div>
+<div class="card"><h3><span class="dot"></span>Quick Facts</h3><p style="color:#c9c9c9;line-height:2;margin-top:10px">🎓 <b>Education:</b> College Graduate<br>💻 <b>Course:</b> TechPanda - Generative AI (6 Months)<br>📍 <b>Location:</b> Chennai, Tamil Nadu<br>🎯 <b>Goal:</b> Python / AI Fresher Role<br>💪 <b>Strength:</b> Building, Not Just Learning</p></div>
+</div></section>
 
 <!-- SKILLS -->
-<div id="skills" class="page">
-<h1 class="title">Technical <span>Skills</span></h1>
-<div class="skill-grid">
-<div class="skill"><div class="circle">🐍</div><p>Python</p><small>Gen AI / AI Tools</small></div>
-<div class="skill"><div class="circle">🤖</div><p>Generative AI</p><small>LLM / RAG / Chatbots</small></div>
-<div class="skill"><div class="circle">✨</div><p>Prompt Engineering</p><small>OpenAI / Gemini</small></div>
-<div class="skill"><div class="circle">☕</div><p>Java</p><small>OOP / Core</small></div>
-<div class="skill"><div class="circle">🟨</div><p>JavaScript</p><small>Web / Frontend</small></div>
-<div class="skill"><div class="circle">🧠</div><p>AI / ML</p><small>Self Learning by Building</small></div>
-<div class="skill"><div class="circle">📊</div><p>Streamlit</p><small>AI Dashboards</small></div>
-<div class="skill"><div class="circle">🔧</div><p>Git / GitHub</p><small>Version Control</small></div>
-<div class="skill"><div class="circle">⚡</div><p>IoT / Embedded C</p><small>EV / Smart Projects</small></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>🏆 Certifications</h3><p>✅ Certified Generative AI - TechPanda<br>✅ AI: Concepts and Techniques - NPTEL, IISc Bangalore (2025)<br>✅ AI / ML - Self Learning by Building Projects<br>✅ Zoho Creator - Young Creators Program (2025)<br>✅ GenAI Workshop - Object Automation / IBM Partner (2023)<br>✅ Core Concepts of Java - DevTown (2024)</p></div>
-</div>
+<section id="skills"><h2>My <span>Skills</span></h2><p class="sub">Skills I use daily in TechPanda projects. AI / ML - not Self Learning.</p>
+<div class="card">
+<div class="skill-box"><span>🐍 Python</span><b>90%</b></div><div class="bar"><i style="width:90%"></i></div>
+<div class="skill-box"><span>🤖 Generative AI</span><b>85%</b></div><div class="bar"><i style="width:85%"></i></div>
+<div class="skill-box"><span>🧠 AI / ML</span><b>75%</b></div><div class="bar"><i style="width:75%"></i></div>
+<div class="skill-box"><span>🌐 HTML / CSS / JavaScript</span><b>82%</b></div><div class="bar"><i style="width:82%"></i></div>
+<div class="skill-box"><span>🗄️ MySQL / Database</span><b>78%</b></div><div class="bar"><i style="width:78%"></i></div>
+<div class="skill-box"><span>🔧 Git & GitHub</span><b>80%</b></div><div class="bar"><i style="width:80%"></i></div>
+</div></section>
 
 <!-- PROJECTS -->
-<div id="projects" class="page">
-<h1 class="title">Featured <span>Projects</span></h1>
-<div class="proj"><div class="proj-img">🤖</div><div class="proj-body"><h3>AI-Integrated Platform for Smart Agriculture</h3><p>Complete platform for farmers. Predicts crop yield, detects leaf disease from photo, NDVI analysis, e-marketplace for farmers.</p><span class="tag">PYTHON</span><span class="tag">STREAMLIT</span><span class="tag">AI / ML</span><br><a class="btn" href="https://github.com/Charukhan23" target="_blank">View Code →</a></div></div>
-<div class="proj"><div class="proj-img">⚡</div><div class="proj-body"><h3>Smart Charging System for EVs Using Wireless Power Transfer</h3><p>Final Year Project. Wireless EV charging - when car is parked, it starts charging automatically. Real-time dashboard. Presented at International Conference RATSTEm-2026.</p><span class="tag">IOT</span><span class="tag">EMBEDDED C</span><span class="tag">PYTHON</span></div></div>
-<div class="proj"><div class="proj-img">🌾</div><div class="proj-body"><h3>AI-Powered Crop Health Monitoring - SIH</h3><p>Built for Smart India Hackathon. Multispectral imaging + Cloud analytics, early warnings about pest & soil risk.</p><span class="tag">AI</span><span class="tag">CLOUD</span><span class="tag">DATA ANALYTICS</span></div></div>
-<div class="proj"><div class="proj-img">💬</div><div class="proj-body"><h3>Smart Role Matcher + AI Chatbot & RAG Assistant</h3><p>Role Recommendation using CGPA + Skills. Plus RAG chatbot that answers from your PDF / Docs only.</p><span class="tag">PYTHON</span><span class="tag">LLM</span><span class="tag">RAG</span></div></div>
+<section id="projects"><h2>My <span>Projects</span></h2><p class="sub">All projects below are my real work. College projects are separate. TechPanda projects are all from my GitHub.</p>
 
-<h1 class="title" style="font-size:26px;margin-top:26px">Python <span>Projects</span></h1>
-<p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px">Biggest Python projects from TechPanda - OOP, Abstraction, Functions</p>
+<!-- COLLEGE -->
+<div class="proj-head"><div><h3>🎓 College Projects</h3><p>Built during college</p></div><span class="tag">COLLEGE</span></div>
+<div class="grid3">
+<div class="card"><h4><span class="dot"></span>EV Charging Station</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Find & book EV charging slots easily.</p><span class="tag">IoT • College</span></div>
+<div class="card"><h4><span class="dot"></span>Smart Agriculture</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Smart farming with sensors & automation.</p><span class="tag">IoT • College</span></div>
+<div class="card"><h4><span class="dot"></span>SIH - Crop Health</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Smart India Hackathon - Crop disease detection.</p><span class="tag">SIH • AI</span></div>
+<div class="card"><h4><span class="dot"></span>Smart Table</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Smart table with automation features.</p><span class="tag">IoT • College</span></div>
+<div class="card"><h4><span class="dot"></span>Smart Home</h4><p style="color:#a3a3a3;font-size:14px;line-height:1.6">Control home devices smartly.</p><span class="tag">IoT • College</span></div>
+</div>
+
+<!-- TECHPANDA MAIN -->
+<div class="proj-head"><div><h3>🐼 TechPanda - Python Projects</h3><p>TechPanda - 6 Months Generative AI Course | All projects below are from GitHub</p></div><span class="tag">GITHUB • TECHPANDA</span></div>
+<div class="proj-head"><h3>⭐ Main Projects</h3><p>Big, full projects</p></div>
+<div class="main-grid">
+<div class="main-card"><span class="dot"></span><h4>📚 Library Management System</h4><p>Add books, issue / return, search, manage members. Full CRUD with MySQL.</p><span class="tag">PYTHON • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>🚕 Cab Booking System</h4><p>Book cabs, calculate fare by distance, driver & trip management.</p><span class="tag">PYTHON • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>📄 Resume Screening</h4><p>AI-based resume screening - reads resumes & ranks candidates by skills.</p><span class="tag">PYTHON • AI • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>🌤️ Sky Cast - Weather App</h4><p>Live weather by city - temperature, humidity, forecast with API.</p><span class="tag">PYTHON • API • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>🐞 Error Log Analyser Tool</h4><p>Reads error logs, finds patterns, shows clean summary for developers.</p><span class="tag">PYTHON • TOOL • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>🎵 Spotify Clone</h4><p>Music player UI - playlist, play / pause, search songs.</p><span class="tag">PYTHON • MAIN</span></div>
+<div class="main-card"><span class="dot"></span><h4>💰 Employee Bonus Calculator</h4><p>Calculate employee bonus by salary, performance & experience.</p><span class="tag">PYTHON • MAIN</span></div>
+</div>
+
+<div class="proj-head"><h3>✨ Mini Projects</h3><p>Small, smart practice projects</p></div>
 <div class="mini-grid">
-<div class="mini"><h4>Library Management</h4><p>Library Management System in Python using inheritance.</p><a href="https://github.com/Charukhan23/Library_Management" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Cab Booking Fare Management</h4><p>Build step by step, test every function in Python.</p><a href="https://github.com/Charukhan23/Cab_Booking_Fare_Management_System" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway Abstraction</h4><p>Payment system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Payment_Gateway_Abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Payment Gateway MiniTask</h4><p>Mini payment gateway in Python using classes.</p><a href="https://github.com/Charukhan23/Payment_Gateway_MiniTask" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Online Shopping Cart</h4><p>Online shopping cart module for customers and orders.</p><a href="https://github.com/Charukhan23/Online-shopping-cart" target="_blank">View Code →</a></div>
-<div class="mini"><h4>SPOTIFY-PLAYLIST</h4><p>Integrates with Spotify Web API to automate playlists.</p><a href="https://github.com/Charukhan23/SPOTIFY-PLAYLIST" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Class Bank Account</h4><p>Bank account, withdrawal, balance check using Class.</p><a href="https://github.com/Charukhan23/Class_Bank_account" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Notification System</h4><p>Notification system in Python using abstraction.</p><a href="https://github.com/Charukhan23/Notification_system_using_abstraction" target="_blank">View Code →</a></div>
-<div class="mini"><h4>ATM PIN SIMULATION</h4><p>3 attempts, if more than 3 it blocks.</p><a href="https://github.com/Charukhan23/ATM_PIN_SIMULATION" target="_blank">View Code →</a></div>
-<div class="mini"><h4>EB BILL CALCULATOR</h4><p>Calculating EB Bill like tariff, subsidy and offers.</p><a href="https://github.com/Charukhan23/EB_BILL_CALCULATOR" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Blood Donation Rules</h4><p>Blood donation details and rules to follow.</p><a href="https://github.com/Charukhan23/blood_donation_details_rules" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Food Order Management</h4><p>Customer details, strings, working with orders.</p><a href="https://github.com/Charukhan23/Friendly-food-order-management-system" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Calculate Employee Bonus</h4><p>Bonus based on rating and salary.</p><a href="https://github.com/Charukhan23/calculate_employee_bonus" target="_blank">View Code →</a></div>
-<div class="mini"><h4>Guessing Secret Numbers</h4><p>Guessing number game in Python.</p><a href="https://github.com/Charukhan23/Guessing_Secret_numbers" target="_blank">View Code →</a></div>
+<div class="mini-card"><span class="dot"></span><h4>💳 Payment Gateway</h4><p>Simple payment flow demo.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🛒 Online Shopping Cart</h4><p>Add to cart & checkout.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🏦 Bank Account System</h4><p>Deposit, withdraw, balance.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🏧 ATM PIN System</h4><p>PIN check & ATM menu.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>💡 EB Bill Calculator</h4><p>Electricity bill by units.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🩸 Blood Donation</h4><p>Donor register & search.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🍔 Food Order System</h4><p>Menu, order & bill.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🔔 Notification System</h4><p>Send & manage alerts.</p><span class="tag">MINI</span></div>
+<div class="mini-card"><span class="dot"></span><h4>🎲 Guessing Numbers</h4><p>Fun number game.</p><span class="tag">MINI</span></div>
 </div>
-</div>
+</section>
 
-<!-- INTERN EXPOSURE -->
-<div id="intern" class="page">
-<h1 class="title">Intern <span>Exposure</span></h1>
-<p style="text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px">I am a <b style="color:var(--text)">Fresher</b>. I don't claim work experience.<br>But I have real exposure in 5 companies - I saw how real teams work.</p>
-<div class="timeline">
-<div class="t-item"><small>PLC AUTOMATION • INTERN EXPOSURE - 1</small><h3 style="margin-top:6px">DNA Engineering - PLC Automation</h3><p>Developed PLC logic, I/O mapping, automation testing. Learned how automation works in real factory.</p></div>
-<div class="t-item"><small>ELECTRICAL • INTERN EXPOSURE - 2</small><h3 style="margin-top:6px">Schneider Electric</h3><p>Preventive maintenance, electrical inspection, fault documentation. Safety & systematic working.</p></div>
-<div class="t-item"><small>LOGISTICS • INTERN EXPOSURE - 3</small><h3 style="margin-top:6px">Flipkart</h3><p>Logistics operations, inventory tracking, order validation. Fast working & correct data.</p></div>
-<div class="t-item"><small>TESTING • INTERN EXPOSURE - 4</small><h3 style="margin-top:6px">Wipro Infrastructure</h3><p>Hydraulic component testing, inspection, documentation. What quality really means.</p></div>
-<div class="t-item"><small>QUALITY - HYUNDAI • INTERN EXPOSURE - 5</small><h3 style="margin-top:6px">Sungwoo Hitech (Hyundai)</h3><p>Quality inspection, NCR documentation, corrective support. How Hyundai maintains quality.</p></div>
-</div>
-<div class="card"><h3>💡 What Intern Exposure Taught Me</h3><p>How to work in a team, follow process, document correctly, meet deadlines, and maintain quality. This is what makes me different from only-certificate freshers.</p></div>
-</div>
+<!-- INTERN -->
+<section id="intern"><h2>Intern <span>Exposure</span></h2><p class="sub">Real learning, not just certificates.</p>
+<div class="grid2">
+<div class="card"><h3>🐼 TechPanda - Generative AI</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">6 Months intensive course. Built 15+ Python projects, pushed all to GitHub. Learned Python, AI, Git, and how to build real apps.</p><span class="tag">6 MONTHS • TECHPANDA</span></div>
+<div class="card"><h3>🎓 College Projects & SIH</h3><p style="color:#a3a3a3;line-height:1.7;margin-top:10px">Built IoT projects - EV Charging, Smart Agriculture, Smart Home. Participated in Smart India Hackathon - Crop Health detection.</p><span class="tag">COLLEGE • SIH</span></div>
+</div></section>
 
 <!-- CONTACT -->
-<div id="contact" class="page">
-<h1 class="title">Get In <span>Touch</span></h1>
-<div class="card"><p><b>EMAIL ME</b><br>charukhancharukh@gmail.com</p><p style="margin-top:10px"><b>CALL ME</b><br>+91 82207 87480</p><p style="margin-top:10px"><b>LOCATION</b><br>Chennai, Tamil Nadu</p></div>
-<div class="contact-row"><a href="https://wa.me/918220787480" target="_blank">💬 WhatsApp</a><a href="tel:+918220787480">📞 Quick Call</a></div>
-<div class="card" style="margin-top:16px">
-<label>YOUR NAME *</label><input class="input" placeholder="Charukhan E">
-<label>YOUR EMAIL *</label><input class="input" placeholder="charukhancharukh@gmail.com">
-<label>SUBJECT</label><input class="input" placeholder="Project Inquiry - Charukhan E">
-<label>MESSAGE *</label><textarea class="input" rows="4" placeholder="Hi Charukhan, let's build something amazing together..."></textarea>
-<a class="btn" style="width:100%;text-align:center" href="mailto:charukhancharukh@gmail.com">Send Message</a>
-</div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px">© 2026 Charukhan E - Gen AI Developer | Chennai</p>
+<section id="contact"><h2>Let's <span>Talk</span></h2><p class="sub">Fresher role irundha, sollunga da! I am ready to learn and work hard.</p>
+<div class="card" style="text-align:center;padding:30px">
+<h3 style="font-size:24px">Charukhan E. - Chennai</h3>
+<p style="color:#a3a3a3;margin:12px 0">Python Developer | Generative AI Learner</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="mailto:charukhan@example.com">📧 Email Me</a><a class="ghost" style="padding:12px 20px;border-radius:999px;border:1px solid #3a3a38;color:#fff!important" href="https://github.com/" target="_blank">💻 GitHub</a><a class="ghost" style="padding:12px 20px;border-radius:999px;border:1px solid #3a3a38;color:#fff!important" href="https://linkedin.com/" target="_blank">🔗 LinkedIn</a></div>
+<p style="color:#777;font-size:12px;margin-top:16px">Email / GitHub / LinkedIn link-a un link oda maathidu da!</p>
+</div></section>
+<footer>© 2026 Charukhan E. • Built with Python Love • Chennai</footer>
 </div>
 
-</div>
+<!-- ANIME MASCOT -->
+<div id="mascot"><div id="mascotBubble">Hi! I'm Chibi Charukhan 🎓</div><img id="mascotImg" src="anime-grad.png" alt="Chibi Charukhan"></div>
 
-<button class="ai-btn" onclick="toggleAI()">💬</button>
-<div class="ai-box" id="aiBox">
-<h3>Charukhan E's Assistant</h3><small style="color:var(--accent)">● AI ONLINE</small>
-<div class="ai-msg" style="margin-top:12px">Hello! I am Charukhan E's virtual assistant. Ask me anything about his skills, intern exposure or projects.</div>
-<div class="ai-msg me">What is Charukhan E's stack?</div>
-<div class="ai-msg">Charukhan E is a Fresher Gen AI Developer:<br>• Frontend: Python, Java, JavaScript<br>• Gen AI: LLM, RAG, Prompt Engineering, AI Chatbots<br>• Ready to showcase skill in live task</div>
-<input class="input" placeholder="Message Charukhan E's assistant..." onkeydown="if(event.key==='Enter'){this.value='';alert('Demo assistant - Connect your AI API to make it live!')}">
-</div>
+<!-- JARVIS -->
+<button id="jarvisBtn" onclick="toggleJarvis()">JARVIS<br>●</button>
+<div id="jarvisBox"><header><div style="font-size:28px">🤖</div><div><b>J.A.R.V.I.S</b><small>Charukhan's Assistant • Online</small></div></header><div id="jarvisMsgs"><div class="msg">Hello Sir! I am JARVIS, Charukhan's Assistant. Ask me about his skills, projects, or contact! 👇<br><br>Try: <b>skills</b> / <b>projects</b> / <b>contact</b> / <b>college</b></div></div><div id="jarvisInput"><input id="jarvisText" placeholder="Ask JARVIS..." onkeydown="if(event.key==='Enter')askJarvis()"><button onclick="askJarvis()">Send</button></div></div>
 
 <script>
-function showPage(id,el){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
-if(el) el.classList.add('active');
-window.scrollTo(0,0);
-}
-function toggleAI(){document.getElementById('aiBox').classList.toggle('open')}
-function toggleTheme(){
-let html=document.documentElement;
-let cur=html.getAttribute('data-theme');
-let next=cur==='dark'?'light':'dark';
-html.setAttribute('data-theme',next);
-document.getElementById('themeBtn').innerText=next==='dark'?'☀️':'🌙';
+// Anime Mascot - Dress changes per section
+const mascotImg=document.getElementById('mascotImg');
+const bubble=document.getElementById('mascotBubble');
+const outfits={
+  about:['anime-grad.png',"Hi! I'm Charukhan! 🎓"],
+  skills:['anime-dev.png',"Python ready! 💻"],
+  projects:['anime-dev.png',"Check my projects! 🔧"],
+  intern:['anime-formal.png',"Intern ready! 👔"],
+  contact:['anime-formal.png',"Hire Me! 👋"],
+  home:['anime-grad.png',"Welcome! 🙋"]
+};
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=>{
+    const id=a.getAttribute('href').replace('#','');
+    if(outfits[id]){mascotImg.src=outfits[id][0];bubble.innerText=outfits[id][1];}
+  });
+});
+// JARVIS - Text only, no voice
+function toggleJarvis(){const b=document.getElementById('jarvisBox');b.style.display=b.style.display==='block'?'none':'block';}
+function askJarvis(){
+  const inp=document.getElementById('jarvisText');const q=inp.value.toLowerCase().trim();if(!q)return;
+  const box=document.getElementById('jarvisMsgs');
+  box.innerHTML+=`<div class="msg" style="background:#0c4a6e;text-align:right">You: ${inp.value}</div>`;
+  let ans="Charukhan is a Python Developer from Chennai. He built Library, Cab Booking, Resume Screening & more in TechPanda. Type: skills / projects / contact";
+  if(q.includes('skill'))ans="Skills: Python 90%, Generative AI 85%, AI/ML 75%, HTML/CSS/JS 82%, MySQL 78%, GitHub 80%. He learns by building!";
+  else if(q.includes('project'))ans="Main Projects: Library, Cab, Resume Screening, Sky Cast, Error Log Analyser, Spotify, Employee Bonus. All on GitHub - TechPanda course!";
+  else if(q.includes('college'))ans="College: EV Charging, Smart Agriculture, SIH Crop Health, Smart Table, Smart Home.";
+  else if(q.includes('contact')||q.includes('hire')||q.includes('mail'))ans="You can contact Charukhan via Email / GitHub / LinkedIn in Contact section. He is open to fresher roles in Chennai!";
+  else if(q.includes('hi')||q.includes('hello'))ans="Hello Sir! How can I help? Ask about skills, projects, or contact.";
+  box.innerHTML+=`<div class="msg">🤖 JARVIS: ${ans}</div>`;inp.value='';box.scrollTop=box.scrollHeight;
 }
 </script>
 </body>
