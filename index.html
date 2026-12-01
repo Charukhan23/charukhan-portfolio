@@ -39,6 +39,12 @@ h3{color:#fff}
 .mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.mini-card{background:#16161C;border:1px solid #2A2A35;border-radius:16px;padding:15px;text-align:center;cursor:pointer;transition:.2s}.mini-card:hover{transform:translateY(-3px);border-color:#2DD4BF}.mini-card h4{font-size:14px;margin:8px 0 5px;color:#fff}.mini-card p{color:#9A9AA8;font-size:12.5px}.mini-emoji{font-size:32px}
 .proj-emoji{font-size:38px}
 .github-card{background:#16161C;border:1px solid #2A2A35;border-radius:18px;padding:20px;cursor:pointer;transition:.2s}.github-card:hover{transform:translateY(-3px);border-color:#2DD4BF}.github-card h4{font-size:17px;color:#fff;margin:6px 0}.github-card p{color:#C5C5CF;font-size:13.5px;line-height:1.6}
+.proj-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.proj-tab{background:#16161C;border:1px solid #2A2A35;color:#E8E8E8;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.proj-tab.active{background:#2DD4BF;color:#062A25;border-color:#2DD4BF}
+.proj-section{display:none}.proj-section.active{display:block}
+.section-head{background:#16161C;border:1px solid #2A2A35;border-radius:18px;padding:18px 20px;margin:24px 0 16px}
+.section-head h3{font-size:20px}.section-head p{color:#C5C5CF;font-size:14px;line-height:1.6;margin-top:6px}
 #projModal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 #projModal.open{display:flex}
 .modal-box{background:#16161C;border:1px solid #2DD4BF;border-radius:20px;max-width:560px;width:100%;padding:26px;max-height:85vh;overflow:auto;position:relative;animation:fadeUp .3s ease}
@@ -141,32 +147,61 @@ footer{text-align:center;color:#6A6A78;padding:25px 0 20px;font-size:13px}
 
 <div id="page-projects" class="page">
 <h2>🚀 My <span>Projects</span></h2>
-<p style="color:#9A9AA8;margin-bottom:16px">👆 Click any project to see full details and source code.</p>
-<h3 style="margin:20px 0 12px">🔥 Recent Projects</h3>
+<p style="color:#9A9AA8;margin-bottom:16px">👆 Click a category below. Click any project to see full details.</p>
+
+<div class="proj-tabs">
+<button class="proj-tab active" id="tab-college" onclick="showProj('college')">🎓 College Projects</button>
+<button class="proj-tab" id="tab-techpanda" onclick="showProj('techpanda')">🐼 TechPanda Projects</button>
+<button class="proj-tab" id="tab-python" onclick="showProj('python')">🐍 Major Python Projects</button>
+<button class="proj-tab" id="tab-github" onclick="showProj('github')">💻 GitHub - All</button>
+</div>
+
+<!-- 1. COLLEGE -->
+<div id="proj-college" class="proj-section active">
+<div class="section-head"><h3>🎓 College Projects - Loyola Institute of Technology</h3><p>B.E ECE (2022-2026) la pannadhu. Final Year, Hackathon, Paper ellam inge dhaan.</p></div>
+<div class="main-grid">
+<div class="main-card" onclick="openProject('ev')"><div class="proj-emoji">🚗⚡</div><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling. Paper presented at RATSTEm-2026.</p><span class="tag">FINAL YEAR | COLLEGE</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('sih')"><div class="proj-emoji">🌿🛰️</div><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data.</p><span class="tag">SIH | COLLEGE</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('agri')"><div class="proj-emoji">🌾🌱</div><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers.</p><span class="tag">COLLEGE | AI / ML</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('sky')"><div class="proj-emoji">🌦️🌤️</div><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">COLLEGE | TEAM PROJECT</span><div class="click-hint">👆 Click to View Details →</div></div>
+</div>
+</div>
+
+<!-- 2. TECHPANDA -->
+<div id="proj-techpanda" class="proj-section">
+<div class="section-head"><h3>🐼 TechPanda Projects - Generative AI (6 Months)</h3><p>TechPanda la Generative AI course la pannadhu. Prompt Engineering, GenAI Apps, AI Tools ellam inge.</p></div>
+<div class="main-grid">
+<div class="main-card" onclick="openProject('resume')"><div class="proj-emoji">📄✅</div><h4>Resume Screening System</h4><p>GenAI + Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">TECHPANDA | GENAI</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('genai')"><div class="proj-emoji">✨🤖</div><h4>GenAI Assistant / Chatbot</h4><p>TechPanda GenAI project. Prompt Engineering use panni build panna AI Assistant. Idhu maari dhaan JARVIS-um work aagudhu.</p><span class="tag">TECHPANDA | GENAI | PROMPT</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('eda')"><div class="proj-emoji">📊📈</div><h4>EDA & Data Analysis Projects</h4><p>Exploratory Data Analysis. Data-a clean panni, pattern kandupudichu, AI model-ku ready pannadhu.</p><span class="tag">TECHPANDA | EDA / EDL</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('log')"><div class="proj-emoji">🐞📋</div><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">TECHPANDA | PYTHON | EDA</span><div class="click-hint">👆 Click to View Details →</div></div>
+</div>
+</div>
+
+<!-- 3. MAJOR PYTHON -->
+<div id="proj-python" class="proj-section">
+<div class="section-head"><h3>🐍 Major Python Projects</h3><p>Full Python projects - Database, Logic, Real-world use case oda build pannadhu.</p></div>
+<div class="main-grid">
+<div class="main-card" onclick="openProject('library')"><div class="proj-emoji">📚📖</div><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete database management with MySQL.</p><span class="tag">MAJOR | PYTHON | MYSQL</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('cab')"><div class="proj-emoji">🚕💨</div><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">MAJOR | PYTHON | MYSQL</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('payment')"><div class="proj-emoji">💳</div><h4>Payment Gateway</h4><p>Payment flow demo - Card, UPI, Net Banking with validation and transaction history.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('cart')"><div class="proj-emoji">🛒</div><h4>Shopping Cart</h4><p>Add to cart, quantity update, checkout with total bill calculation.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('bank')"><div class="proj-emoji">🏦</div><h4>Bank Account System</h4><p>Deposit, withdraw, balance check, mini statement.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('atm')"><div class="proj-emoji">🏧</div><h4>ATM PIN System</h4><p>PIN verification with 3 attempts, cash withdrawal, balance enquiry.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('eb')"><div class="proj-emoji">💡</div><h4>EB Bill Calculator</h4><p>Electricity bill calculator - Slab-wise calculation by units used.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('blood')"><div class="proj-emoji">🩸</div><h4>Blood Donation System</h4><p>Donor registration, search donor by blood group and location.</p><span class="tag">MAJOR | PYTHON | MYSQL</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('food')"><div class="proj-emoji">🍔</div><h4>Food Order System</h4><p>Menu, order, billing like Swiggy mini version.</p><span class="tag">MAJOR | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
+<div class="main-card" onclick="openProject('spotify')"><div class="proj-emoji">🎵</div><h4>Spotify Clone</h4><p>Playlist, play / pause, next / previous songs.</p><span class="tag">MAJOR | PYTHON | JS</span><div class="click-hint">👆 Click to View Details →</div></div>
+</div>
+</div>
+
+<!-- 4. GITHUB -->
+<div id="proj-github" class="proj-section">
+<div class="section-head"><h3>💻 GitHub - All Repositories</h3><p>Live-a GitHub la irundhu varudhu. Latest update la irukkuradhu mela varum.</p></div>
 <div id="githubProjects" class="main-grid"><p style="color:#9A9AA8">⏳ Loading projects...</p></div>
 <div style="margin:14px 0 24px"><a class="btn btn-outline" href="https://github.com/Charukhan23?tab=repositories" target="_blank">💻 View All on GitHub ➡️</a></div>
-<h3 style="margin:20px 0 12px">⭐ Featured Projects</h3>
-<div class="main-grid">
-<div class="main-card" onclick="openProject('ev')"><div class="proj-emoji">🚗⚡</div><h4>Smart Charging System for EVs</h4><p>Final Year Project. Wireless Power Transfer. Real-time web dashboard with 2 modes - Parking and Travelling.</p><span class="tag">FINAL YEAR | EMBEDDED C | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('agri')"><div class="proj-emoji">🌾🌱</div><h4>AI Platform for Smart Agriculture</h4><p>Streamlit platform with 3 modules: Crop Yield Prediction, Leaf Disease Diagnosis, and E-Marketplace for farmers.</p><span class="tag">PYTHON | STREAMLIT | AI / ML</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('sih')"><div class="proj-emoji">🌿🛰️</div><h4>AI Crop Health - SIH</h4><p>Smart India Hackathon. Cloud analytics pipeline combining Multispectral and Hyperspectral imaging with sensor data.</p><span class="tag">SIH | AI / ML | PYTHON</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('resume')"><div class="proj-emoji">📄✅</div><h4>Resume Screening System</h4><p>Python system that screens candidates based on skill match percentage and experience eligibility.</p><span class="tag">PYTHON | AI / ML</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('sky')"><div class="proj-emoji">🌦️🌤️</div><h4>SkyCast Weather App</h4><p>Built in a 2-person team (Twin Titans). Uses live forecast data to provide practical decisions.</p><span class="tag">PYTHON | JAVASCRIPT</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('library')"><div class="proj-emoji">📚📖</div><h4>Library Management System</h4><p>Add books, issue / return, search, and manage members. Complete database management with MySQL.</p><span class="tag">PYTHON | MYSQL | JAVA</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('cab')"><div class="proj-emoji">🚕💨</div><h4>Cab Booking System</h4><p>Book cabs, calculate fare by distance, and manage drivers and trips.</p><span class="tag">PYTHON | MYSQL</span><div class="click-hint">👆 Click to View Details →</div></div>
-<div class="main-card" onclick="openProject('log')"><div class="proj-emoji">🐞📋</div><h4>Error Log Analyser</h4><p>Reads logs, identifies patterns, and generates a clean summary for developers.</p><span class="tag">PYTHON | EDA</span><div class="click-hint">👆 Click to View Details →</div></div>
 </div>
-<h3 style="margin:28px 0 12px">✨ Mini Projects</h3>
-<div class="mini-grid">
-<div class="mini-card" onclick="openProject('payment')"><div class="mini-emoji">💳</div><h4>Payment Gateway</h4><p>Payment flow demo.</p></div>
-<div class="mini-card" onclick="openProject('cart')"><div class="mini-emoji">🛒</div><h4>Shopping Cart</h4><p>Add to cart and checkout.</p></div>
-<div class="mini-card" onclick="openProject('bank')"><div class="mini-emoji">🏦</div><h4>Bank Account</h4><p>Deposit, withdraw, balance.</p></div>
-<div class="mini-card" onclick="openProject('atm')"><div class="mini-emoji">🏧</div><h4>ATM PIN</h4><p>PIN verification and ATM menu.</p></div>
-<div class="mini-card" onclick="openProject('eb')"><div class="mini-emoji">💡</div><h4>EB Bill Calculator</h4><p>Bill calculation by units.</p></div>
-<div class="mini-card" onclick="openProject('blood')"><div class="mini-emoji">🩸</div><h4>Blood Donation</h4><p>Donor registration and search.</p></div>
-<div class="mini-card" onclick="openProject('food')"><div class="mini-emoji">🍔</div><h4>Food Order</h4><p>Menu, order, and billing.</p></div>
-<div class="mini-card" onclick="openProject('spotify')"><div class="mini-emoji">🎵</div><h4>Spotify Clone</h4><p>Playlist, play / pause.</p></div>
-</div>
+
 </div>
 
 <div id="page-intern" class="page">
@@ -239,6 +274,13 @@ function showPage(name){
   window.scrollTo({top:0,behavior:'smooth'});
   if(name==='projects') loadGitHubProjects();
 }
+function showProj(name){
+  document.querySelectorAll('.proj-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('proj-'+name).classList.add('active');
+  document.querySelectorAll('.proj-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='github') loadGitHubProjects();
+}
 const GITHUB_USER="Charukhan23";
 function getEmoji(name,lang){
   name=(name||"").toLowerCase();
@@ -266,7 +308,7 @@ async function loadGitHubProjects(){
     if(!Array.isArray(repos)) throw new Error('no repos');
     const filtered=repos.filter(r=>!r.fork);
     if(filtered.length===0){box.innerHTML='<p style="color:#9A9AA8">No projects available at the moment.</p>';return;}
-    box.innerHTML=filtered.slice(0,6).map(r=>{
+    box.innerHTML=filtered.slice(0,12).map(r=>{
       const d=new Date(r.updated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
       const desc=r.description ? r.description.replace(/</g,'&lt;') : 'Click to view code and documentation.';
       return `<div class="github-card" onclick="window.open('${r.html_url}','_blank')">
@@ -287,22 +329,24 @@ async function loadGitHubProjects(){
 loadGitHubProjects();
 
 const projects={
-ev:{emoji:"🚗⚡",title:"Smart Charging System for EVs",desc:"Final Year Project. Wireless Power Transfer system for Electric Vehicles. This project solves EV charging problems without wires.",points:["2 Modes: Parking Mode and Travelling Mode","Real-time web dashboard for live charging status","Wireless Power Transfer using coils","Paper presented at RATSTEm-2026 International Conference"],tech:"Embedded C | Python | IoT | Raspberry Pi",github:"https://github.com/Charukhan23"},
-agri:{emoji:"🌾🌱",title:"AI Platform for Smart Agriculture",desc:"Complete AI platform for farmers with 3 modules in one place. Helps farmers increase yield and detect crop problems early.",points:["Crop Yield Prediction using ML and weather data","Leaf Disease Diagnosis - Upload leaf photo, get disease name","E-Marketplace - Farmers can sell directly","NDVI Analysis for crop health"],tech:"Python | Streamlit | AI / ML | EDA",github:"https://github.com/Charukhan23"},
-sih:{emoji:"🌿🛰️",title:"AI Crop Health - SIH",desc:"Smart India Hackathon project. Cloud-based system to monitor crop health using satellite images and field sensors.",points:["Multispectral + Hyperspectral image analysis","Soil condition and moisture monitoring","Pest risk prediction","Cloud analytics dashboard"],tech:"Python | AI / ML | Cloud Analytics",github:"https://github.com/Charukhan23"},
-resume:{emoji:"📄✅",title:"Resume Screening System",desc:"AI system that helps HR teams screen 100s of resumes in minutes instead of hours.",points:["Skill match percentage calculation","Experience eligibility check","Automatic ranking of candidates","Clean summary for HR"],tech:"Python | AI / ML | EDA",github:"https://github.com/Charukhan23"},
-sky:{emoji:"🌦️🌤️",title:"SkyCast Weather App",desc:"Weather app built in Twin Titans team (2 members). Not just temperature - it gives practical decisions for daily life.",points:["Live weather forecast using API","Today: Umbrella needed or not?","Farming / Travel suggestions based on weather","Clean and simple UI"],tech:"Python | JavaScript | API",github:"https://github.com/Charukhan23"},
-library:{emoji:"📚📖",title:"Library Management System",desc:"Complete library system for college / school libraries. Manage books, members, and borrowing in one place.",points:["Add / Delete / Search books","Issue and Return with due date","Member management","Fine calculation"],tech:"Python | MySQL | Java",github:"https://github.com/Charukhan23"},
-cab:{emoji:"🚕💨",title:"Cab Booking System",desc:"Cab booking app like Ola / Uber mini version. Book cab, see fare, track driver.",points:["Book cab by location","Fare calculation by distance","Driver and trip management","Booking history"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
-log:{emoji:"🐞📋",title:"Error Log Analyser",desc:"Developer tool that reads big error log files and tells what is the real problem in simple words.",points:["Reads large log files fast","Finds repeated error patterns","Clean summary report","Saves developer debugging time"],tech:"Python | EDA",github:"https://github.com/Charukhan23"},
-payment:{emoji:"💳",title:"Payment Gateway",desc:"Payment flow demo - Card, UPI, Net Banking options with validation.",points:["Card validation","Payment success / failure flow","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
-cart:{emoji:"🛒",title:"Shopping Cart",desc:"E-commerce cart - Add products, change quantity, checkout with total bill.",points:["Add / Remove items","Quantity update","Total bill calculation"],tech:"Python",github:"https://github.com/Charukhan23"},
-bank:{emoji:"🏦",title:"Bank Account",desc:"Bank account system - Deposit, withdraw, check balance, mini statement.",points:["Deposit / Withdraw","Balance check","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
-atm:{emoji:"🏧",title:"ATM PIN",desc:"ATM simulator - PIN verification, cash withdrawal, balance enquiry.",points:["PIN verification with 3 attempts","Cash withdrawal","Balance enquiry"],tech:"Python",github:"https://github.com/Charukhan23"},
-eb:{emoji:"💡",title:"EB Bill Calculator",desc:"Electricity bill calculator based on units used. Slab-wise calculation.",points:["Slab-wise bill calculation","Monthly usage tracking"],tech:"Python",github:"https://github.com/Charukhan23"},
-blood:{emoji:"🩸",title:"Blood Donation",desc:"Blood donation platform - Donor registration, search donor by blood group and location.",points:["Donor registration","Search by blood group","Emergency request"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
-food:{emoji:"🍔",title:"Food Order",desc:"Food ordering system - Menu, order, billing like Swiggy mini version.",points:["Menu with categories","Order and cart","Bill generation"],tech:"Python",github:"https://github.com/Charukhan23"},
-spotify:{emoji:"🎵",title:"Spotify Clone",desc:"Music player clone - Playlist, play / pause, next / previous songs.",points:["Playlist management","Play / Pause / Next","Song search"],tech:"Python | JavaScript",github:"https://github.com/Charukhan23"}
+ev:{emoji:"🚗⚡",title:"Smart Charging System for EVs",desc:"Final Year Project - College. Wireless Power Transfer system for Electric Vehicles. This project solves EV charging problems without wires.",points:["2 Modes: Parking Mode and Travelling Mode","Real-time web dashboard for live charging status","Wireless Power Transfer using coils","Paper presented at RATSTEm-2026 International Conference"],tech:"Embedded C | Python | IoT | Raspberry Pi",github:"https://github.com/Charukhan23"},
+agri:{emoji:"🌾🌱",title:"AI Platform for Smart Agriculture",desc:"College Project. Complete AI platform for farmers with 3 modules in one place. Helps farmers increase yield and detect crop problems early.",points:["Crop Yield Prediction using ML and weather data","Leaf Disease Diagnosis - Upload leaf photo, get disease name","E-Marketplace - Farmers can sell directly","NDVI Analysis for crop health"],tech:"Python | Streamlit | AI / ML | EDA",github:"https://github.com/Charukhan23"},
+sih:{emoji:"🌿🛰️",title:"AI Crop Health - SIH",desc:"College Project - Smart India Hackathon. Cloud-based system to monitor crop health using satellite images and field sensors.",points:["Multispectral + Hyperspectral image analysis","Soil condition and moisture monitoring","Pest risk prediction","Cloud analytics dashboard"],tech:"Python | AI / ML | Cloud Analytics",github:"https://github.com/Charukhan23"},
+resume:{emoji:"📄✅",title:"Resume Screening System",desc:"TechPanda Project - GenAI. AI system that helps HR teams screen 100s of resumes in minutes instead of hours.",points:["Skill match percentage calculation","Experience eligibility check","Automatic ranking of candidates","Clean summary for HR"],tech:"Python | GenAI | AI / ML | EDA",github:"https://github.com/Charukhan23"},
+genai:{emoji:"✨🤖",title:"GenAI Assistant / Chatbot",desc:"TechPanda Project. Prompt Engineering use panni build panna AI Assistant. User question-a purinjikitu correct answer tharum.",points:["Prompt Engineering","Context-based answering","Interview Q&A training","JARVIS maari assistant logic"],tech:"GenAI | Python | Prompt Engineering",github:"https://github.com/Charukhan23"},
+eda:{emoji:"📊📈",title:"EDA & Data Analysis Projects",desc:"TechPanda Project. Exploratory Data Analysis - Data-a purinjikitu, clean panni, AI model-ku ready pannadhu.",points:["Data Cleaning","Pattern finding","Charts & Insights","Model-ready data preparation"],tech:"Python | EDA / EDL | Pandas",github:"https://github.com/Charukhan23"},
+sky:{emoji:"🌦️🌤️",title:"SkyCast Weather App",desc:"College Project. Weather app built in Twin Titans team (2 members). Not just temperature - it gives practical decisions for daily life.",points:["Live weather forecast using API","Today: Umbrella needed or not?","Farming / Travel suggestions based on weather","Clean and simple UI"],tech:"Python | JavaScript | API",github:"https://github.com/Charukhan23"},
+library:{emoji:"📚📖",title:"Library Management System",desc:"Major Python Project. Complete library system for college / school libraries. Manage books, members, and borrowing in one place.",points:["Add / Delete / Search books","Issue and Return with due date","Member management","Fine calculation"],tech:"Python | MySQL | Java",github:"https://github.com/Charukhan23"},
+cab:{emoji:"🚕💨",title:"Cab Booking System",desc:"Major Python Project. Cab booking app like Ola / Uber mini version. Book cab, see fare, track driver.",points:["Book cab by location","Fare calculation by distance","Driver and trip management","Booking history"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
+log:{emoji:"🐞📋",title:"Error Log Analyser",desc:"TechPanda Project. Developer tool that reads big error log files and tells what is the real problem in simple words.",points:["Reads large log files fast","Finds repeated error patterns","Clean summary report","Saves developer debugging time"],tech:"Python | EDA",github:"https://github.com/Charukhan23"},
+payment:{emoji:"💳",title:"Payment Gateway",desc:"Major Python Project. Payment flow demo - Card, UPI, Net Banking options with validation.",points:["Card validation","Payment success / failure flow","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
+cart:{emoji:"🛒",title:"Shopping Cart",desc:"Major Python Project. E-commerce cart - Add products, change quantity, checkout with total bill.",points:["Add / Remove items","Quantity update","Total bill calculation"],tech:"Python",github:"https://github.com/Charukhan23"},
+bank:{emoji:"🏦",title:"Bank Account",desc:"Major Python Project. Bank account system - Deposit, withdraw, check balance, mini statement.",points:["Deposit / Withdraw","Balance check","Transaction history"],tech:"Python",github:"https://github.com/Charukhan23"},
+atm:{emoji:"🏧",title:"ATM PIN",desc:"Major Python Project. ATM simulator - PIN verification, cash withdrawal, balance enquiry.",points:["PIN verification with 3 attempts","Cash withdrawal","Balance enquiry"],tech:"Python",github:"https://github.com/Charukhan23"},
+eb:{emoji:"💡",title:"EB Bill Calculator",desc:"Major Python Project. Electricity bill calculator based on units used. Slab-wise calculation.",points:["Slab-wise bill calculation","Monthly usage tracking"],tech:"Python",github:"https://github.com/Charukhan23"},
+blood:{emoji:"🩸",title:"Blood Donation",desc:"Major Python Project. Blood donation platform - Donor registration, search donor by blood group and location.",points:["Donor registration","Search by blood group","Emergency request"],tech:"Python | MySQL",github:"https://github.com/Charukhan23"},
+food:{emoji:"🍔",title:"Food Order",desc:"Major Python Project. Food ordering system - Menu, order, billing like Swiggy mini version.",points:["Menu with categories","Order and cart","Bill generation"],tech:"Python",github:"https://github.com/Charukhan23"},
+spotify:{emoji:"🎵",title:"Spotify Clone",desc:"Major Python Project. Music player clone - Playlist, play / pause, next / previous songs.",points:["Playlist management","Play / Pause / Next","Song search"],tech:"Python | JavaScript",github:"https://github.com/Charukhan23"}
 };
 function openProject(key){
   const p=projects[key]; if(!p) return;
@@ -334,7 +378,7 @@ function askJarvis(){
     ans="You should hire me because I am a builder, not just a certificate fresher. ✅<br><br>1. <b>Proven Work:</b> 15+ projects, Paper Presented, GitHub proof.<br>2. <b>Industry Ready:</b> 5 internships - I already know how companies work.<br>3. <b>Right Skills:</b> Python + GenAI + AI/ML + SQL + EDA - Exactly what companies need now.<br>4. <b>Captain Mindset:</b> Hockey State Captain - Teamwork, pressure handling, leadership.<br>5. <b>Low Training Cost:</b> I can start delivering from Day 1, you don't need to teach basics.<br><br>In short: Fresher salary, junior-level output.";
   }
   else if(q.includes('project') || q.includes('final year') || q.includes('favourite project') || q.includes('best project')){
-    ans="My best project is my Final Year Project - <b>Smart Charging System for EVs using Wireless Power Transfer</b> 🚗⚡<br><br>Problem: EV charging needs wires, time, and stations.<br>Solution: Wireless charging - Car just parks, charging starts automatically.<br><br>What I built:<br>• 2 Modes: Parking Mode + Travelling Mode<br>• Real-time dashboard for charging status<br>• Embedded C + Python + IoT<br><br>Result: I presented this paper at RATSTEm-2026 International Conference.<br><br>Other projects: AI Agriculture 🌾, SIH Crop Health 🌿, Resume Screening 📄, SkyCast 🌦️ - Please check the Projects page for full details.";
+    ans="My projects are split into 3 parts:<br><br>🎓 <b>College:</b> EV Smart Charging (Final Year), SIH Crop Health, AI Agriculture, SkyCast<br>🐼 <b>TechPanda:</b> Resume Screening, GenAI Assistant, EDA Projects<br>🐍 <b>Major Python:</b> Library, Cab Booking, Payment, Bank, Food Order, Spotify Clone<br><br>Please check the Projects page - 3 tabs irukku, thani thaniya paakalam.";
   }
   else if(q.includes('ece to') || q.includes('why ece') || q.includes('why it') || q.includes('why genai') || q.includes('why ai') || q.includes('why python') || q.includes('why this field') || q.includes('why software')){
     ans="Good question. I chose ECE because I love both hardware and software. But during ECE I realised software + AI can solve bigger problems for more people.<br><br>ECE gave me:<br>• Embedded C, Chip Boards, IoT - Hardware understanding<br>• Logic, Circuits, Problem Solving<br><br>Then I moved to GenAI because:<br>• GenAI is the future - Every company needs it now<br>• I love building - Python + GenAI lets me build real products fast<br>• My Agriculture and Resume Screening projects proved I can use AI for real problems<br><br>So ECE to IT is not a change - It is an upgrade. Hardware knowledge + Software skills = Stronger developer.";
@@ -370,7 +414,7 @@ function askJarvis(){
     ans="Yes, I am <b>Available Immediately</b> and <b>Open to Work</b> in Chennai. ✅<br><br>Looking for: GenAI / Python / Software Developer (Fresher)<br>Location: Chennai, Tamil Nadu. Open to Hybrid / On-site in Chennai. Relocation open to discuss.<br><br>Salary: As a fresher, my focus is Learning + Growth, not just salary. Open to discuss as per your company fresher standards.<br><br>Contact: 📞 +91 82207 87480 | 📧 charukhan230@gmail.com";
   }
   else if(q.includes('skill') || q.includes('intern') || q.includes('fresher') || q.includes('experience') || q.includes('education') || q.includes('college') || q.includes('cgpa') || q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone')){
-    ans="Quick Summary:<br><br>🎓 <b>Education:</b> B.E ECE, Loyola - CGPA 8.6 + GenAI, TechPanda (6 Months)<br>💻 <b>Skills:</b> Python, Java, JavaScript, Embedded C, AI/ML, GenAI, SQL/MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm<br>🏢 <b>Internships:</b> DNA (3 Months), Schneider, Flipkart, Wipro, Hyundai - 5 Industries<br>🚀 <b>Projects:</b> Please check the Projects page for the latest work.<br><br>Contact: 📞 +91 82207 87480 | 📧 charukhan230@gmail.com | 💻 github.com/Charukhan23";
+    ans="Quick Summary:<br><br>🎓 <b>Education:</b> B.E ECE, Loyola - CGPA 8.6 + GenAI, TechPanda (6 Months)<br>💻 <b>Skills:</b> Python, Java, JavaScript, Embedded C, AI/ML, GenAI, SQL/MySQL, EDA & EDL, Streamlit, Raspberry Pi, PLC, PyCharm<br>🏢 <b>Internships:</b> DNA (3 Months), Schneider, Flipkart, Wipro, Hyundai - 5 Industries<br>🚀 <b>Projects:</b> College / TechPanda / Major Python - 3 tabs la thani thaniya irukku, Projects page la paaru.<br><br>Contact: 📞 +91 82207 87480 | 📧 charukhan230@gmail.com | 💻 github.com/Charukhan23";
   }
   else if(q.includes('hi')||q.includes('hello')||q.includes('hey')){
     ans="Hello! 👋 I am JARVIS, Charukhan's Assistant. Ask me anything.";
